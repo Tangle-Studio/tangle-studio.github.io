@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gravity Well: Starlane Voyage | TANGLE STUDIO</title>
+  <meta name="description" content="100% Free & Ad-Free space gravity arcade. Bend gravity currents and chart golden starlanes across isolated stars." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <style>
+    :root {
+      --bg: #05060f;
+      --card: #0d1020;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #fde68a;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #151230 0%, var(--bg) 58%);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 72px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 36px;
+      font-size: 13px;
+    }
+    .topbar a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .topbar a:hover { color: var(--gold); }
+    .top-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero {
+      display: grid; grid-template-columns: 128px 1fr; gap: 24px; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 28px; margin-bottom: 28px;
+    }
+    .hero-icon {
+      width: 128px; height: 128px; border-radius: 28px;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--amber);
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    h1 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--gold); }
+    .lead { color: #cbd5e1; font-size: 15px; margin-bottom: 14px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text);
+    }
+    .pill--free { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .banner {
+      width: 100%; border-radius: 18px; border: 1px solid var(--border);
+      display: block; margin-bottom: 28px;
+    }
+    section { margin-bottom: 36px; }
+    h2 { font-size: 20px; margin-bottom: 14px; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    .card h3 { font-size: 14px; color: var(--cyan); margin-bottom: 6px; letter-spacing: 0.03em; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
+      border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--border); color: var(--text); background: rgba(255, 255, 255, 0.05);
+    }
+    .btn--primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0d17; border-color: transparent;
+    }
+    .btn:hover { opacity: 0.92; }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 24px; margin-top: 40px;
+      font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      h1 { font-size: 26px; }
+      .pills { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="../">← TANGLE STUDIO</a>
+      <nav class="top-nav">
+        <a href="./">Overview</a>
+        <a href="./privacy/">Privacy Policy</a>
+        <a href="./support/">Support</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <img class="hero-icon" src="./assets/icon.png" alt="Gravity Well App Icon" />
+      <div>
+        <div class="kicker">TANGLE STUDIO · v1.2.0 STARLANE VOYAGER</div>
+        <h1>Gravity Well</h1>
+        <p class="lead">
+          중력 해류를 타고 고립된 별들 사이에 평화로운 황금빛 항로를 잇는 감성 우주 아케이드.<br />
+          Bend gravity currents and chart peaceful golden starlanes across deep space.
+        </p>
+        <div class="pills">
+          <span class="pill pill--free">100% Free &amp; Ad-Free</span>
+          <span class="pill">Android Phone &amp; Tablet</span>
+          <span class="pill">4 Game Modes</span>
+          <span class="pill">2 Story Packs</span>
+          <span class="pill">5 Languages (KO/EN/ES/FR/JA)</span>
+        </div>
+      </div>
+    </div>
+
+    <img class="banner" src="./assets/gameplay.png" alt="Gravity Well Gameplay Screenshot" />
+
+    <section>
+      <h2>Core Features / 주요 특징</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Charted Starlanes (우주 항로 개척)</h3>
+          <p>배송에 성공할 때마다 실제 중력 곡선 궤적이 황금빛 해도로 남아 나만의 은하 항로 지도가 완성됩니다.</p>
+        </div>
+        <div class="card">
+          <h3>Real-Time Pop-Switch</h3>
+          <p>비행 중인 화물 옆의 중력 노드를 탭해 인력(+) ↔ 척력(−)을 즉시 반전시켜 궤도를 극적으로 조율하세요.</p>
+        </div>
+        <div class="card">
+          <h3>4 Modes &amp; 2 Stories</h3>
+          <p>Gravity Relay, Singularity Sort, Orbital Hop, Core Sandbox와 2가지 SF 스토리를 모두 무료로 즐길 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <h3>Zero Ads · Zero Tracking</h3>
+          <p>광고, 인앱결제, 로그인, 개인정보 수집 없이 오프라인에서도 안전하고 쾌적하게 플레이할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Legal &amp; Support / 법적 고지 및 지원</h2>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="./privacy/">개인정보처리방침 / Privacy Policy</a>
+        <a class="btn" href="./support/">고객지원 &amp; FAQ / Support</a>
+        <a class="btn" href="mailto:redsunjin@gmail.com">Contact: redsunjin@gmail.com</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 TANGLE STUDIO · Gravity Well (`com.redsunjin.gravitywell`)</span>
+      <div class="top-nav">
+        <a href="./privacy/">Privacy Policy</a>
+        <a href="./support/">Support</a>
+        <a href="../">TANGLE STUDIO</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
