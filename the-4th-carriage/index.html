@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 4th Carriage — 마지막 밤의 열차, 4호차의 기록 | TANGLE STUDIO</title>
+  <meta name="description" content="100% Free & Ad-Free tabletop detective mystery puzzle. Sort 12 scrambled chronicle pages, investigate clues with RPG tools, and uncover the culprit." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <style>
+    :root {
+      --bg: #05060f;
+      --card: #0d1020;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #fde68a;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #161829 0%, var(--bg) 58%);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 72px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 36px;
+      font-size: 13px;
+    }
+    .topbar a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .topbar a:hover, .topbar a.active { color: var(--gold); }
+    .top-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero {
+      display: grid; grid-template-columns: 128px 1fr; gap: 24px; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 28px; margin-bottom: 28px;
+    }
+    .hero-icon {
+      width: 128px; height: 128px; border-radius: 28px; object-fit: cover;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--amber);
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    h1 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--gold); }
+    .lead { color: #cbd5e1; font-size: 15px; margin-bottom: 14px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text);
+    }
+    .pill--free { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .banner {
+      width: 100%; border-radius: 18px; border: 1px solid var(--border);
+      display: block; margin-bottom: 28px;
+    }
+    section { margin-bottom: 36px; }
+    h2 { font-size: 20px; margin-bottom: 14px; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    .card h3 { font-size: 14px; color: var(--cyan); margin-bottom: 6px; letter-spacing: 0.03em; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
+      border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--border); color: var(--text); background: rgba(255, 255, 255, 0.05);
+    }
+    .btn--primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0d17; border-color: transparent;
+    }
+    .btn:hover { opacity: 0.92; }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 24px; margin-top: 40px;
+      font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      h1 { font-size: 26px; }
+      .pills { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="../">← TANGLE STUDIO</a>
+      <nav class="top-nav">
+        <a href="./" class="active">Overview</a>
+        <a href="./privacy/">Privacy Policy</a>
+        <a href="./support/">Support</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <img class="hero-icon" src="./assets/icon.png" alt="The 4th Carriage App Icon" />
+      <div>
+        <div class="kicker">TANGLE STUDIO · v0.1.0 · MULTI-EPISODE ARCHIVE</div>
+        <h1>The 4th Carriage</h1>
+        <p class="lead">
+          책(추리 소설) × 보드게임(공간 배치) × RPG(도구 조사)를 결합한 탑다운 테이블탑 디지털 추리 퍼즐.<br />
+          A tactile tabletop mystery puzzle blending detective fiction, spatial board-game deduction, and RPG tool investigation.
+        </p>
+        <div class="pills">
+          <span class="pill pill--free">100% Free &amp; Ad-Free</span>
+          <span class="pill">Web · Desktop &amp; Tablet</span>
+          <span class="pill">3 Mystery Episodes</span>
+          <span class="pill">Tabletop × RPG Deduction</span>
+          <span class="pill">한국어 (Korean)</span>
+        </div>
+      </div>
+    </div>
+
+    <img class="banner" src="./assets/gameplay.png" alt="The 4th Carriage Tabletop Gameplay" />
+
+    <section>
+      <h2>Core Features / 주요 특징</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Multi-Episode Archive (3개 에피소드)</h3>
+          <p>Ep.01 《마지막 밤의 열차, 4호차의 기록》, Ep.02 《안개 낀 밤의 식당차》, Ep.03 《새벽 두 시의 침대차》까지 총 3편의 완결형 사건집을 무료로 즐길 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <h3>RPG Investigation Tools (도구 조사 &amp; 각주 해금)</h3>
+          <p>확대경·고서 사전·의학 수첩과 탐정 스탯(관찰·언어·의학)을 활용해 원문 속 점선 단서를 조사하고 숨겨진 각주를 해금하세요.</p>
+        </div>
+        <div class="card">
+          <h3>12-Page Timeline &amp; STAMP (시간순 조립)</h3>
+          <p>3색 금속 클립으로 3명의 화자를 분류해 1~12번 황동 레일에 시간순으로 배치하고, 3장 부분 검증(STAMP)으로 추리를 점검한 뒤 진범을 밝혀내세요.</p>
+        </div>
+        <div class="card">
+          <h3>Zero Ads · Zero Tracking</h3>
+          <p>광고, 인앱결제, 로그인, 개인정보 수집 없이 기기 내 로컬 저장(Local Storage)만으로 에피소드별 진행도와 단서 노트가 안전하게 자동 저장됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Play &amp; Support / 플레이 및 법적 고지</h2>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="https://the-4th-carriage.tangle-studio.workers.dev/" target="_blank" rel="noopener noreferrer">▶ 지금 플레이하기 / Play Live</a>
+        <a class="btn" href="./privacy/">개인정보처리방침 / Privacy Policy</a>
+        <a class="btn" href="./support/">고객지원 &amp; FAQ / Support</a>
+        <a class="btn" href="mailto:redsunjin@gmail.com">Contact: redsunjin@gmail.com</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 TANGLE STUDIO · The 4th Carriage (<code>com.redsunjin.the4thcarriage</code>)</span>
+      <div class="top-nav">
+        <a href="./privacy/">Privacy Policy</a>
+        <a href="./support/">Support</a>
+        <a href="../">TANGLE STUDIO</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
