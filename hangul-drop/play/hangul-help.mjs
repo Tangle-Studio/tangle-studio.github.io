@@ -1,0 +1,42 @@
+export const help = {
+  ko: {
+    blocks:'첫소리 자음과 모음을 붙이면 한 글자가 돼요. ㅏ는 오른쪽, ㅗ·ㅜ는 아래에 붙어요. 받침은 맨 아래에 써요. 모음으로 시작하는 글자는 소리 없는 ㅇ을 써요. 단어는 왼쪽부터 읽어요.',
+    consonants:'자음을 누르면 이름과 예시 단어가 들려요. 마지막 다섯 개는 된소리예요. ㅇ은 첫소리에서 소리가 없고 받침에선 ng 소리가 나요.',
+    vowels:'모음을 누르면 소리와 예시 단어가 들려요. 모음 소리를 들려줄 때는 소리 없는 ㅇ을 붙였어요.',
+    finals:'받침은 글자 맨 아래에 와요. 여기에 있는 단어를 하나씩 읽으면 일곱 가지 받침 소리가 나요. 겹받침과 이어 읽기는 단어 전체를 들어 봐요.',
+    play:'카드를 줍고, 카드 표시가 뜨면 화면 아래에서 눌러요.',
+    audio:'이 기기에서 한국어 음성을 재생할 수 없어요.',
+  },
+  en: {
+    blocks:'Join a consonant and a vowel to build one syllable. ㅏ goes to the right. ㅗ and ㅜ go underneath. An ending goes at the bottom. Use silent ㅇ for a vowel-first syllable. Read the blocks left to right.',
+    consonants:'Tap a letter to hear its name and a word. The final five are tense consonants. ㅇ is silent at the start and sounds like ng at the end.',
+    vowels:'Tap a letter to hear the vowel and an example. The written sound includes silent ㅇ.',
+    finals:'The final letters go at the bottom. Tap the examples to hear seven ending sounds in words spoken on their own. Endings can change when sounds join.',
+    play:'Pick up a word card. Tap it below the scene when you see the card marker.',
+    audio:'Korean audio is unavailable on this device.',
+  },
+  ja: {
+    blocks:'子音と母音で一つの文字を作ります。ㅏ は右、ㅗ・ㅜ は下、パッチムは一番下です。母音から始まるときは、発音しない ㅇ を置きます。左から読みます。',
+    consonants:'押すと名前と例の単語が聞けます。最後の五つは濃音です。ㅇ は文字の最初では発音せず、パッチムでは ng の音です。',
+    vowels:'押すと母音の音と例の単語が聞けます。発音しない ㅇ を添えています。',
+    finals:'パッチムは文字の一番下に置きます。例の単語を一つずつ聞くと、七つの語末の音が分かります。次の音とつながると、発音が変わることがあります。',
+    play:'カードを拾い、マークが出たら画面下のカードを押します。',
+    audio:'この端末では韓国語の音声を再生できません。',
+  },
+  zh: {
+    blocks:'声母和元音组成一个音节。ㅏ 写在右边，ㅗ 和 ㅜ 写在下面，收音放在最下方。元音开头时用不发音的 ㅇ。按从左到右的顺序阅读。',
+    consonants:'点按字母，听它的名称和例词。最后五个是紧音。ㅇ 在音节开头不发音，在末尾发 ng 音。',
+    vowels:'点按字母，听元音和例词。写元音的读音时，前面加上不发音的 ㅇ。',
+    finals:'收音写在音节最下方。单独听例词，可以听到七种收音。连读时，读音可能变化。',
+    play:'拾取字卡。出现字卡标记时，点按场景下方的字卡。',
+    audio:'此设备无法播放韩语语音。',
+  },
+  es: {
+    blocks:'Une una consonante y una vocal para formar una sílaba. ㅏ va a la derecha, ㅗ y ㅜ debajo. La consonante final va al fondo. Si empiezas por vocal, usa ㅇ muda. Lee los bloques de izquierda a derecha.',
+    consonants:'Toca una letra para oír su nombre y una palabra. Las últimas cinco son tensas. ㅇ es muda al inicio y suena como ng al final.',
+    vowels:'Toca una letra para oír la vocal y una palabra. La ㅇ que acompaña a la vocal es muda.',
+    finals:'Las letras finales se colocan abajo. Toca los ejemplos para oír siete sonidos finales en palabras aisladas. Al unir sonidos, la pronunciación puede cambiar.',
+    play:'Recoge una carta. Cuando aparezca el icono, toca la carta debajo de la escena.',
+    audio:'El audio en coreano no está disponible en este dispositivo.',
+  },
+};

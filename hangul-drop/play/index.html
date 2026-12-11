@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4cb">
+<title>글자 왔어요! · Hangul Drop</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="game.mjs"></script>
+</head>
+<body>
+<main>
+  <header><h1>글자 왔어요! <span lang="en">Hangul Drop</span></h1><div class="settings"><button id="sound" type="button" aria-pressed="false">소리 켜기</button><button id="restart" aria-label="다시 시작 · Restart">다시 시작</button></div></header>
+  <section class="stage" aria-label="별빛 축제 이야기">
+    <canvas id="world" role="img" aria-label="바람 골목. 뛰고 달려 한글 카드로 길을 열고, 전망대에 택배를 배달하세요."></canvas>
+    <canvas id="world-labels" aria-hidden="true"></canvas>
+    <div class="mission"><strong id="mission">바람 골목</strong><span id="objective">전망대에 택배를 전해요 · Deliver the parcel.</span></div>
+    <div id="stamps" class="stamps" aria-label="모은 우표">✦ <span id="stamp-count">0 / 12</span></div>
+    <p id="card-guide" class="card-guide" role="status" hidden></p>
+    <section id="intro" class="prologue" aria-label="이야기 시작 · Prologue">
+      <div class="prologue-portrait">
+        <div class="prologue-artwork">
+          <img src="san-portrait.webp" width="616" height="704"
+            alt="택배 배달원 산이 한옥 골목에서 이름표가 붙은 주황색 상자를 들고 있어요.">
+          <span id="portrait-sticker" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="prologue-content">
+        <div id="meet-san">
+          <p class="prologue-kicker">별빛 축제 · <span lang="en">Star Festival</span></p>
+          <h2>“안녕, 난 산이야.”</h2>
+          <p class="prologue-translation" lang="en">Hi, I’m San!</p>
+          <p>어? 상자 이름표가 비었네.<br>같이 글자 하나 만들어 볼래?</p>
+          <p class="prologue-translation" lang="en">Oh, the label is blank. Want to make a letter with me?</p>
+          <button id="first-letter" class="prologue-primary" type="button">첫 글자 만들기 <span lang="en">· Build a letter</span></button>
+        </div>
+        <div id="build-first-letter" hidden>
+          <h2 tabindex="-1">글자 스티커를 붙여요!</h2>
+          <p>ㄱ과 ㅏ를 눌러 상자에 ‘가’를 붙여요.</p>
+          <p class="prologue-translation" lang="en">Tap both tiles to put 가 on the parcel.</p>
+          <div class="prologue-tiles">
+            <button type="button" data-intro-tile="ㄱ" aria-pressed="false">ㄱ</button>
+            <span aria-hidden="true">+</span>
+            <button type="button" data-intro-tile="ㅏ" aria-pressed="false">ㅏ</button>
+            <span aria-hidden="true">→</span>
+            <div class="prologue-parcel"><output id="intro-stamp" aria-live="polite" aria-label="배송 스티커 · Shipping label">□</output></div>
+          </div>
+          <p id="intro-result" role="status" hidden>“붙었다! 이제 배달 가자!” <span lang="en">· Nice! Let’s deliver it!</span></p>
+        </div>
+        <button id="start" type="button">바로 출발 <span lang="en">· Play</span> ▶</button>
+        <details class="prologue-episodes">
+          <summary>한글 연습 · 스테이지 <span lang="en">/ Practice &amp; stages</span></summary>
+          <div class="episode-actions">
+            <button id="open-tutorial" type="button">한글 첫걸음 <span lang="en">· Learn Hangul</span></button>
+            <button id="start-market" type="button">시장 심부름 <span lang="en">· Stages 4–6</span></button>
+            <button id="start-workshop" type="button">글자 공방 <span lang="en">· Stage 7</span></button>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="hangul-tutorial" class="scene-card tutorial" aria-labelledby="tutorial-title" hidden>
+      <div class="tutorial-content">
+        <header class="tutorial-header">
+          <h2 id="tutorial-title" tabindex="-1">한글 첫걸음</h2>
+          <button id="close-tutorial" type="button" aria-label="게임 메뉴 · Game menu">닫기 ×</button>
+        </header>
+        <nav class="tutorial-nav" aria-label="한글 둘러보기">
+          <button type="button" data-lesson="blocks" aria-controls="lesson-blocks" aria-pressed="true">글자 만들기</button>
+          <button type="button" data-lesson="consonants" aria-controls="lesson-consonants" aria-pressed="false">ㄱ 자음 19</button>
+          <button type="button" data-lesson="vowels" aria-controls="lesson-vowels" aria-pressed="false">ㅏ 모음 21</button>
+          <button type="button" data-lesson="finals" aria-controls="lesson-finals" aria-pressed="false">받침</button>
+        </nav>
+        <section class="tutorial-lesson" id="lesson-blocks" aria-label="글자 만들기">
+          <div class="tutorial-presets" role="group" aria-label="글자 예시">
+            <button type="button" data-block="가">가</button>
+            <button type="button" data-block="고">고</button>
+            <button type="button" data-block="문">문</button>
+            <button type="button" data-block="아">아</button>
+          </div>
+          <div class="tutorial-demo">
+            <div id="block-equation" class="tutorial-equation" aria-live="polite">
+              <span data-part="initial">ㄱ</span> + <span data-part="vowel">ㅏ</span><span id="block-final" hidden> + <span data-part="final"></span></span>
+              <span class="tutorial-arrow">→</span> <strong id="block-result">가</strong>
+            </div>
+            <div id="block-diagram" class="tutorial-block-diagram" aria-hidden="true">
+              <span data-part="initial">ㄱ</span><span data-part="vowel">ㅏ</span><span data-part="vowel-base" hidden></span><span data-part="final"></span>
+            </div>
+            <button id="hear-block" type="button" aria-label="글자 듣기 · Listen">♪ 듣기</button>
+          </div>
+          <div id="block-options" class="tutorial-part-options"></div>
+          <details class="all-blocks">
+            <summary>모든 자모로 만들기 <span lang="en">· All combinations</span></summary>
+            <div id="all-block-options" class="tutorial-part-options"></div>
+          </details>
+          <div class="tutorial-challenge">
+            <strong>🧩 문 만들기 <span class="tutorial-letters-to-build">ㅁ + ㅜ + ㄴ</span></strong>
+            <p id="block-status" role="status"></p>
+          </div>
+        </section>
+        <section class="tutorial-lesson" id="lesson-consonants" aria-label="자음" hidden>
+          <div id="consonant-cards" class="tutorial-letters"></div>
+        </section>
+        <section class="tutorial-lesson" id="lesson-vowels" aria-label="모음" hidden>
+          <div id="vowel-cards" class="tutorial-letters"></div>
+        </section>
+        <section class="tutorial-lesson" id="lesson-finals" aria-label="받침" hidden>
+          <div class="tutorial-equation"><span>무 + <b data-part="final">ㄴ</b></span> → <strong>문</strong></div>
+          <div id="final-cards" class="tutorial-letters"></div>
+          <div class="tutorial-pairs"><strong>겹받침</strong> <span id="paired-finals"></span> <button id="hear-pair" type="button" aria-label="닭 듣기 · Listen">ㄺ → 닭 ♪</button></div>
+        </section>
+        <p id="speech-status" class="tutorial-feedback" role="status"></p>
+        <footer class="tutorial-footer">
+          <details id="tutorial-help">
+            <summary>도움말 / Help</summary>
+            <label for="help-language">🌐 <span class="visually-hidden">Language</span></label>
+            <select id="help-language">
+              <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="es">Español</option>
+            </select>
+            <p id="help-text"></p>
+            <p id="help-play"></p>
+          </details>
+          <button id="tutorial-play" type="button" aria-label="1구간 시작 · Play stage 1">게임 시작 ▶</button>
+        </footer>
+      </div>
+    </section>
+    <div id="workbench" class="workbench" aria-labelledby="workbench-title" hidden>
+      <strong id="workbench-title">글자 작업대 · Workbench</strong>
+      <p id="bench-instruction" role="status">카드를 고르고 칸을 눌러요. · Pick a tile, then a slot.</p>
+      <div class="workshop-slots" id="workshop-slots"></div>
+      <button id="claim-plaque" hidden><span id="plaque-result"></span> 패 받기 · Take tile</button>
+    </div>
+    <div id="ending" class="scene-card ending" hidden>
+      <small id="ending-place"></small>
+      <h2 id="ending-title"></h2>
+      <p><strong id="ending-story"></strong><br><span id="ending-detail"></span></p>
+      <div class="episode-actions">
+        <button id="again">한 판 더 · Play again</button>
+        <button id="switch-episode"></button>
+      </div>
+    </div>
+  </section>
+  <div class="playbar">
+    <div class="controls" aria-label="이동과 점프 · Movement and jump">
+      <button disabled data-move="left" aria-label="왼쪽 · Left">◀</button>
+      <button disabled data-move="right" aria-label="오른쪽 · Right">▶</button>
+      <button disabled data-move="jump" aria-label="점프 · Jump">↑ <span>점프</span></button>
+      <button disabled id="sprint" aria-pressed="false" aria-label="달리기 · Sprint">달리기</button>
+    </div>
+    <div class="bag" id="bag" aria-label="모은 단어 · Collected words"></div>
+    <button id="hint" aria-expanded="false" aria-controls="meanings">뜻 힌트</button>
+  </div>
+  <p id="meanings" hidden></p>
+  <p id="message" role="status">← → 이동 · Space 점프 · Shift 달리기 · 1–4 단어 사용</p>
+</main>
+</body>
+</html>
