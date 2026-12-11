@@ -239,15 +239,6 @@
             .feature-grid { grid-template-columns: 1fr; }
         }
 
-        .game-entry { display: grid; gap: .7rem; }
-        .game-entry h2 { font-size: 1rem; }
-        .game-entry p { color: #aaaabb; font-size: .93rem; padding-left: 46px; }
-        .game-entry .game-actions { display: flex; flex-wrap: wrap; gap: .6rem; padding-left: 46px; }
-        .game-entry .game-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .85rem; border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-main); text-decoration: none; font-size: .9rem; }
-        .game-entry .game-actions a:last-child { color: var(--accent-cyan); }
-        .game-entry .game-actions a:hover { border-color: var(--accent-cyan); }
-        .game-entry a:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
-        @media (max-width: 400px) { .game-entry p, .game-entry .game-actions { padding-left: 0; } }
     </style>
 </head>
 <body>
@@ -300,14 +291,10 @@
             </a>
             
 
-            <article class="terminal-link game-entry" aria-labelledby="hangul-drop-title">
-                <h2 id="hangul-drop-title"><span class="link-icon" aria-hidden="true">📦</span>글자 왔어요! · Hangul Drop</h2>
-                <p>배달원 산과 글자 상자를 전해요. 한글을 조합하면 길이 열리는 배달 모험.</p>
-                <div class="game-actions">
-                    <a href="./hangul-drop/" aria-label="글자 왔어요! 게임 소개">게임 소개</a>
-                    <a href="./hangul-drop/play/" aria-label="글자 왔어요! 바로 플레이">바로 플레이</a>
-                </div>
-            </article>
+            <a href="./hangul-drop/" class="terminal-link">
+                <span class="link-icon" aria-hidden="true">📦</span>
+                <span class="link-text">[Hangul Drop] - 글자 왔어요! 한글 배달 모험</span>
+            </a>
         </nav>
 
         <section>
