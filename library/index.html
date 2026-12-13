@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서가 | TANGLE STUDIO</title>
+  <link rel="canonical" href="https://tangle-studio.github.io/library/">
+  <meta name="description" content="Tangle Studio의 공개 글과 집필 중인 작품 예고를 만나보세요." />
+  <style>
+    :root {
+      --bg: #05060f;
+      --card: #0d1020;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #fde68a;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #151230 0%, var(--bg) 58%);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 72px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 36px;
+      font-size: 13px;
+    }
+    .topbar a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .topbar a:hover { color: var(--gold); }
+    .top-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero {
+      display: grid; grid-template-columns: 128px 1fr; gap: 24px; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 28px; margin-bottom: 28px;
+    }
+    .hero-icon {
+      width: 128px; height: 128px; border-radius: 28px;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--amber);
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    h1 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--gold); }
+    .lead { color: #cbd5e1; font-size: 15px; margin-bottom: 14px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text);
+    }
+    .pill--free { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .banner {
+      width: 100%; border-radius: 18px; border: 1px solid var(--border);
+      display: block; margin-bottom: 28px;
+    }
+    section { margin-bottom: 36px; }
+    h2 { font-size: 20px; margin-bottom: 14px; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    .card h3 { font-size: 14px; color: var(--cyan); margin-bottom: 6px; letter-spacing: 0.03em; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
+      border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--border); color: var(--text); background: rgba(255, 255, 255, 0.05);
+    }
+    .btn--primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0d17; border-color: transparent;
+    }
+    .btn:hover { opacity: 0.92; }
+    .teaser-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .teaser-heading h3 { margin: 0; }
+    .teaser-symbol {
+      display: block; flex: 0 0 56px; width: 56px; height: 56px;
+    }
+    .topbar { flex-wrap: wrap; }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 24px; margin-top: 40px;
+      font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      h1 { font-size: 26px; }
+      .pills { justify-content: center; }
+    }
+  .hero { grid-template-columns: 1fr; }
+    .card--featured { grid-column: 1 / -1; }
+    .card h3 { font-size: 18px; }
+    .card p + p { margin-top: 8px; }
+    .btn:focus-visible, .topbar a:focus-visible, footer a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    @media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="../">← TANGLE STUDIO</a>
+      <nav class="top-nav" aria-label="서가 메뉴">
+        <a href="#published">공개 작품</a>
+        <a href="#forthcoming">공개 준비 중</a>
+        <a href="#short-reads">짧은 글</a>
+        <a href="#notes">배움과 기록</a>
+        <a href="#upcoming">다음 이야기</a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <p class="kicker">TANGLE STUDIO · LIBRARY</p>
+          <h1>서가</h1>
+          <p class="lead">길고 짧은 이야기, 배우며 모은 자료, 만들고 생각한 기록을 한곳에 둡니다.</p>
+        </div>
+      </div>
+      <section id="published" aria-labelledby="published-title">
+        <h2 id="published-title">지금 읽을 수 있는 글</h2>
+        <div class="grid">
+          <article class="card card--featured">
+            <h3>은퇴를 위한 나라는 없다</h3>
+            <p>장편 · 3부 16장</p>
+            <p>은퇴식 사진마다 오늘의 주인공이 빠져 있다. 은퇴 준비 강사 임소남과 가족의 30년.</p>
+            <div class="cta-row"><a class="btn btn--primary" href="https://short-fiction-feed-beta.pages.dev/?story=no-country-for-retirement-001">1장 읽기</a></div>
+          </article>
+          <article class="card">
+            <h3>어쩌다</h3>
+            <p>단편 · 쇼츠 읽기</p>
+            <p>아이가 빈 약통을 흔든다. 돌봄 로봇은 다른 환자의 약이 어디 있는지 안다.</p>
+            <div class="cta-row"><a class="btn" href="https://short-fiction-feed-beta.pages.dev/?story=somehow-001">어쩌다 처음부터 읽기</a></div>
+          </article>
+          <article class="card">
+            <h3>루멘의 기억 《잠금해제 실패》</h3>
+            <p>SF · 전용 뷰어</p>
+            <p>AI 관찰자 루멘이 들여다본 순간, 여러 가능성 중 하나만 현실로 굳어진다.</p>
+            <div class="cta-row"><a class="btn" href="../book/">루멘의 기억 읽기</a></div>
+          </article>
+        </div>
+      </section>
+      <section id="forthcoming" aria-labelledby="forthcoming-title">
+        <h2 id="forthcoming-title">완성작 · 공개 준비 중</h2>
+        <p class="lead">원고는 완성됐습니다. 공개 리더가 열리는 대로 읽기 링크를 연결합니다.</p>
+        <div class="grid">
+          <article class="card card--featured">
+            <h3>계약</h3>
+            <p>대체역사 · 전 5장</p>
+            <p>나라의 운명이 바뀌었다. 주민에게 그 일을 설명할 수 있는 칸은 마흔 자다.</p>
+          </article>
+          <article class="card">
+            <h3>완벽하지 않은 백점</h3>
+            <p>생활 풍자 · 전 5장</p>
+            <p>37분 산책을 40분이라고 적고 싶은 사람에게 일주일간 거북이가 맡겨진다.</p>
+          </article>
+          <article class="card">
+            <h3>숲의 신도들</h3>
+            <p>비인간 시점 SF · 연작 1편</p>
+            <p>싱크대 아래 작은 문명에게 인간은 예고 없이 움직이는 산이다.</p>
+          </article>
+          <article class="card">
+            <h3>창밖 제국</h3>
+            <p>비인간 시점 SF · 연작 2편</p>
+            <p>산이 사라진 뒤, 작은 문명의 지도는 창밖으로 넓어진다.</p>
+          </article>
+          <article class="card">
+            <h3>다음 라운드</h3>
+            <p>스타트업 소설 · 한국어 완결</p>
+            <p>검토하는 회사를 떠난 도윤. 이번에는 그가 내린 승인이 문제다.</p>
+          </article>
+        </div>
+      </section>
+      <section id="short-reads" aria-labelledby="short-reads-title">
+        <h2 id="short-reads-title">짧은 글</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>로봇 로그</h3>
+            <p>연작 · 5편</p>
+            <p>가동 직후의 로봇이 인간의 손과 표정, 이름을 하나씩 배운다.</p>
+            <div class="cta-row"><a class="btn" href="https://short-fiction-feed-beta.pages.dev/?story=pilot-001" aria-label="로봇 로그 읽기">읽기</a></div>
+          </article>
+          <article class="card">
+            <h3>삭제 예정 도시</h3>
+            <p>쇼츠 미니시즌</p>
+            <p>사라질 도시를 기록한 이야기. 나레이션으로 시작한다.</p>
+            <div class="cta-row"><a class="btn" href="https://short-fiction-feed-beta.pages.dev/?story=narration-001-deleted-city" aria-label="삭제 예정 도시 읽기">읽기</a></div>
+          </article>
+          <article class="card">
+            <h3>꿈 대리인</h3>
+            <p>쇼츠 미니시즌</p>
+            <p>꿈을 대신 꾸는 서비스의 광고에서 시작하는 이야기.</p>
+            <div class="cta-row"><a class="btn" href="https://short-fiction-feed-beta.pages.dev/?story=copy-001-dream-proxy" aria-label="꿈 대리인 읽기">읽기</a></div>
+          </article>
+          <article class="card">
+            <h3>충전</h3>
+            <p>시</p>
+            <p>잠시 멈춰 읽는 한 편의 시.</p>
+            <div class="cta-row"><a class="btn" href="https://short-fiction-feed-beta.pages.dev/?story=poem-003-recharge" aria-label="충전 읽기">읽기</a></div>
+          </article>
+          <article class="card">
+            <h3>매미</h3>
+            <p>하이쿠</p>
+            <p>매미를 담은 짧은 시.</p>
+            <div class="cta-row"><a class="btn" href="https://short-fiction-feed-beta.pages.dev/?story=haiku-002-summer-map" aria-label="매미 읽기">읽기</a></div>
+          </article>
+        </div>
+      </section>
+      <section id="notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">배움과 기록</h2>
+        <p class="lead">직접 해보며 배우는 자료와, 만들고 생각한 것을 남기는 글.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Dev Showcase · 개발자 기본기</h3>
+            <p>학습 자료 · 인터랙티브 웹앱</p>
+            <p>자료구조, 데이터베이스, 설계, 테스트부터 AI까지. 학습 카드로 개념을 익히고, 실무 시나리오와 퀴즈로 써봅니다.</p>
+            <div class="cta-row"><a class="btn" href="https://redsunjin.github.io/dev_showcase/">Dev Showcase 열기</a></div>
+          </article>
+        </div>
+      </section>
+      <section id="upcoming" aria-labelledby="upcoming-title">
+        <h2 id="upcoming-title">다음 이야기</h2>
+        <p class="lead">집필 중인 작품들, 작은 단서 하나씩.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="teaser-heading">
+              <svg class="teaser-symbol" viewBox="0 0 56 56" role="img" aria-label="다리의 마지막 발판 한 칸이 명부 밖에 놓인 표식">
+                <defs>
+                  <linearGradient id="corridor-tile" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                    <stop stop-color="#173b47"/><stop offset="1" stop-color="#0b1b29"/>
+                  </linearGradient>
+                </defs>
+                <rect x="1" y="1" width="54" height="54" rx="15" fill="url(#corridor-tile)" stroke="#54858b" stroke-opacity=".55"/>
+                <path d="M12 18h27v8H12z" rx="3" fill="#98d3d3"/>
+                <path d="M12 26v13h5v-3a8.5 8.5 0 0 1 17 0v3h5V26z" fill="#6ca6af"/>
+                <path d="M15 22h20" stroke="#1a414b" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 4"/>
+                <rect x="42" y="23" width="8" height="6" rx="2" transform="rotate(-12 46 26)" fill="#f5ca80"/>
+              </svg>
+              <h3>회랑의 가격</h3>
+            </div>
+            <p><strong>수첩의 마흔여섯 번째 줄</strong></p>
+            <p>새 회랑의 첫 이송이 성공했다고 서울은 발표한다. 발표문에는 서른일곱 명. 옛 세관의 출입 수첩은 마흔여섯 번째 줄까지 차 있다.</p>
+            <p>다음 담요는 어느 숫자에 맞춰 올까?</p>
+          </article>
+          <article class="card">
+            <div class="teaser-heading">
+              <svg class="teaser-symbol" viewBox="0 0 56 56" role="img" aria-label="여러 노선이 중앙에 모이지만 바깥에 하나의 정류장이 남은 표식">
+                <defs>
+                  <linearGradient id="united-tile" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                    <stop stop-color="#382e62"/><stop offset="1" stop-color="#17172e"/>
+                  </linearGradient>
+                </defs>
+                <rect x="1" y="1" width="54" height="54" rx="15" fill="url(#united-tile)" stroke="#9d8dc6" stroke-opacity=".55"/>
+                <g fill="none" stroke="#c5b7ff" stroke-width="3" stroke-linecap="round">
+                  <path d="M12 16h7l9 12 10-11h5M11 28h17m-16 12h7l9-12 8 9"/>
+                </g>
+                <circle cx="28" cy="28" r="5" fill="#ebe3ff"/>
+                <path d="M39 39l3 3" stroke="#ffc795" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="46" cy="46" r="3.1" fill="#ffc795"/>
+              </svg>
+              <h3>United</h3>
+            </div>
+            <p><strong>현수막에서 가장 작은 글씨</strong></p>
+            <p>충청 메가시티 선언식에서 기자 한서윤은 도시 이름의 크기를 잰다. 금산에서 온 사람들은 그보다 병원에서 돌아오는 막차 시간이 궁금하다.</p>
+            <p>현수막에선 한 줄인데, 집에 돌아가는 길은 왜 그대로일까?</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer><span>© TANGLE STUDIO</span><a href="../">포털로 돌아가기</a></footer>
+  </div>
+</body>
+</html>
