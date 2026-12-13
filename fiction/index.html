@@ -77,6 +77,10 @@
       background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0d17; border-color: transparent;
     }
     .btn:hover { opacity: 0.92; }
+    .teaser-image {
+      display: block; width: 100%; height: auto; margin-bottom: 14px;
+      border: 1px solid var(--border); border-radius: 10px;
+    }
     footer {
       border-top: 1px solid var(--border); padding-top: 24px; margin-top: 40px;
       font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap;
@@ -188,15 +192,17 @@
       </section>
       <section id="upcoming" aria-labelledby="upcoming-title">
         <h2 id="upcoming-title">다음 이야기</h2>
-        <p class="lead">집필 중인 두 작품에서, 작은 단서 하나씩.</p>
+        <p class="lead">집필 중인 작품들, 작은 단서 하나씩.</p>
         <div class="grid">
           <article class="card">
+            <img class="teaser-image" src="./assets/corridor-teaser.webp" width="900" height="600" loading="lazy" decoding="async" alt="낡은 세관 수첩의 마지막 줄에 연필 자국이 있고, 뒤에는 접힌 담요가 쌓여 있다.">
             <h3>회랑의 가격</h3>
             <p><strong>수첩의 마흔여섯 번째 줄</strong></p>
             <p>새 회랑의 첫 이송이 성공했다고 서울은 발표한다. 발표문에는 서른일곱 명. 옛 세관의 출입 수첩은 마흔여섯 번째 줄까지 차 있다.</p>
             <p>다음 담요는 어느 숫자에 맞춰 올까?</p>
           </article>
           <article class="card">
+            <img class="teaser-image" src="./assets/united-teaser.webp" width="900" height="600" loading="lazy" decoding="async" alt="커다란 선언식 현수막을 배경으로, 창가에 접힌 버스 시간표가 놓여 있다.">
             <h3>United</h3>
             <p><strong>현수막에서 가장 작은 글씨</strong></p>
             <p>충청 메가시티 선언식에서 기자 한서윤은 도시 이름의 크기를 잰다. 금산에서 온 사람들은 그보다 병원에서 돌아오는 막차 시간이 궁금하다.</p>
