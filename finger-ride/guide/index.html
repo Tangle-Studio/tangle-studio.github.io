@@ -52,11 +52,11 @@ function render(){
  sports.forEach((b,i)=>b.setAttribute('aria-pressed',i===sport));modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
  get('place').textContent=site+'  /  '+start;get('title').textContent=title;
  get('shot').src=shots[sport];get('shot').alt=alt+' · 터치 예시';
- get('steps').innerHTML=[['‘'+start+'’를 눌러요',...first],second,last].map(r=>'<li><div><b>'+r[0]+'</b>'+r[mode+1]+'</div></li>').join('');
+ get('steps').innerHTML=[['‘'+start+'’ 버튼을 눌러요',...first],second,last].map(r=>'<li><div><b>'+r[0]+'</b>'+r[mode+1]+'</div></li>').join('');
  get('issue').textContent=issue;get('tip').textContent=tip[mode]+(sport===2?' 시간이 끝나면 같은 슬로프에서 다시 시작하세요.':'')+(sport===3?' 첫 성공은 띠 안에 멈추면 돼요. 별은 진입 속도 145 이상으로 띠 안에 멈추면 받아요.':'');
  const follow=['파도 위 두 줄','두 칸 착지','길게, 짧게, 길게','노을 주차장'];
  get('nextTitle').textContent='첫 엽서 다음은 ‘'+follow[sport]+'’';
- get('nextText').textContent='‘두 번째 의뢰’를 고르고 ‘'+(sport===0?'캐주얼 타기':'의뢰 시작')+'’를 누르세요. '+['두 번 타서 높은 선과 낮은 선을 한 장씩 담아요.','분필선 두 곳 중 한 곳에서 뛰어 노란 칸에 착지해요.','가운데 깃발을 지나면 바로 아래로 바꿔요.','이번에는 노란 띠에 닿기 전에 감속을 시작해요.'][sport];
+ get('nextText').textContent='‘두 번째 의뢰’를 고르고 ‘'+(sport===0?'캐주얼 타기':'의뢰 시작')+'’ 버튼을 누르세요. '+['두 번 타서 높은 선과 낮은 선을 한 장씩 담아요.','분필선 두 곳 중 한 곳에서 뛰어 노란 칸에 착지해요.','가운데 깃발을 지나면 바로 아래로 바꿔요.','이번에는 노란 띠에 닿기 전에 감속을 시작해요.'][sport];
  get('go').href='../play/#'+['surf','skate','snow','skim'][sport];
  get('go').textContent=['서핑','스케이트보드','스노우보드','스킴보드'][sport]+' 시작하기 →';
  get('again').textContent='결과 화면에서 ‘'+again+'’를 누르면 바로 다시 탈 수 있어요.';
