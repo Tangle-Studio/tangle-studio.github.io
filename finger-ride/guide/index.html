@@ -10,7 +10,7 @@ article{display:grid;grid-template-columns:minmax(230px,34%) 1fr;gap:clamp(24px,
 <header><a href="../" style="text-decoration:none;color:inherit"><div><img src="../play/club-35940c8ba38d8629.png" alt="">핑거라이드 클럽</div></a><a href="../" style="color:inherit;font-size:14px">← 소개</a></header>
 <nav aria-label="종목"><button>서핑</button><button>스케이트보드</button><button>스노우보드</button><button>스킴보드</button></nav>
 <article>
-<figure><img id="shot" width="450" height="800" alt=""><small style="margin-top:12px">게임 화면 · 터치 조작 예시</small></figure>
+<figure><img id="shot" width="648" height="1152" alt=""><small style="margin-top:12px">터치 조작 예시 · 자체 광고 포함</small></figure>
 <section>
 <div id="place"></div><h1 id="title"></h1>
 <div class="modes" role="group" aria-label="조작 방식"><button>터치</button><button>키보드</button><button>마우스</button></div>
@@ -19,7 +19,8 @@ article{display:grid;grid-template-columns:minmax(230px,34%) 1fr;gap:clamp(24px,
 </article>
 <details><summary>‘다시 보기’와 재도전은 어떻게 다른가요?</summary><p>‘다시 보기’는 방금 탄 마지막 최대 3초를 보여 줘요. 시간 막대를 움직여 기울기를 살펴보세요. 다시 타거나 종목 홈으로 나가면 복기 장면이 사라져요. ‘같은 … 다시’ 버튼을 누르면 같은 코스에서 처음부터 도전해요.</p></details>
 <details><summary>노트북 터치패드도 쓸 수 있나요?</summary><p>일반 웹 브라우저에서는 두 손가락이 각각 어디에 있는지 게임이 알기 어려워요. 위에서 ‘마우스’를 고르고 터치패드로 클릭한 채 끌거나, ‘키보드’ 안내를 따라 해 보세요. 휴대폰에서는 화면에 두 손가락을 직접 대세요.</p></details>
-<details><summary>엽서와 별은 어떻게 남나요?</summary><p>네 종목에 의뢰가 두 개씩 있어요. 첫 엽서는 별 없이도 받을 수 있어요. 엽서는 게임 속 장면이에요. 카메라로 찍거나 사진첩에 저장하지 않아요.</p><p>집에서 쓰는 브라우저와 휴대폰 앱은 기록을 따로 보관해요. 기기 간 동기화가 없어요. 저장 공간을 지우거나 앱을 삭제하면 기록을 잃을 수 있어요.</p></details>
+<details><summary>배경에 보이는 게임 로고도 눌러야 하나요?</summary><p>그대로 타세요. 첫 주행 때 보이는 돛, 간판, 곤돌라, 파라솔의 그림은 Tangle Studio의 다른 게임을 소개하는 자체 광고예요. 미션이나 점수와는 관계없어요. 첫 성공 때 보이는 우표도 저장한 엽서에는 남지 않아요.</p></details>
+<details><summary>엽서와 별은 어떻게 남나요?</summary><p>네 종목에 의뢰가 두 개씩 있어요. 첫 엽서는 별 없이도 받을 수 있어요. 엽서는 게임 속 장면이에요. 카메라로 찍거나 사진첩에 저장하지 않아요.</p><p>기록은 게임을 연 브라우저에 남아요. 기기 간 동기화가 없어요. 사이트 데이터를 지우면 기록을 잃을 수 있어요.</p></details>
 <details><summary>서핑에서 ‘수평으로 사진 찍기’가 보여요</summary><p>‘첫 파도 타기’는 위쪽 기울기를 유지하면 돼요. ‘시뮬레이션 연습’을 거쳐 파도를 타면 마무리가 달라요. 수평 신호가 뜰 때 두 발을 가운데로 되돌리고 그대로 두세요.</p></details>
 <footer>FINGER RIDE CLUB <span>안내용 화면 · 실제 조작은 게임에서 해 주세요.</span></footer>
 </main>
@@ -51,7 +52,7 @@ function render(){
  const [site,start,title,first,second,last,issue,tip,again,alt]=data[sport];
  sports.forEach((b,i)=>b.setAttribute('aria-pressed',i===sport));modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
  get('place').textContent=site+'  /  '+start;get('title').textContent=title;
- get('shot').src=shots[sport];get('shot').alt=alt+' · 터치 예시';
+ get('shot').src=shots[sport]+'?v=aedf690dad3e';get('shot').alt=alt+' · 터치 예시';
  get('steps').innerHTML=[['‘'+start+'’ 버튼을 눌러요',...first],second,last].map(r=>'<li><div><b>'+r[0]+'</b>'+r[mode+1]+'</div></li>').join('');
  get('issue').textContent=issue;get('tip').textContent=tip[mode]+(sport===2?' 시간이 끝나면 같은 슬로프에서 다시 시작하세요.':'')+(sport===3?' 첫 성공은 띠 안에 멈추면 돼요. 별은 진입 속도 145 이상으로 띠 안에 멈추면 받아요.':'');
  const follow=['파도 위 두 줄','두 칸 착지','길게, 짧게, 길게','노을 주차장'];

@@ -1,4 +1,4 @@
-const FILES={"club-35940c8ba38d8629.png":"35940c8ba38d862988259a9a2db591909134ab544890528be845eeef9b68a150","club-9a82bc8c563b185d.png":"9a82bc8c563b185dacbd0c92a102201ed9f3ba74d6d9220e6e41e94c1f952f86","club-74a700ed2b4b8e9b.webmanifest":"74a700ed2b4b8e9b58a269ae9739cde243a824eda37af209e061725ca0658855","index.html":"77ac0256a7c62ff4c13fe510b2eb962ce5390000bd7aa38521c53a5034349955"}, BUILD='70c6d8131583c5f34fa0bc43a51b5b68a5baab2f0459ca5f44dcc260057598ae';
+const FILES={"club-35940c8ba38d8629.png":"35940c8ba38d862988259a9a2db591909134ab544890528be845eeef9b68a150","club-9a82bc8c563b185d.png":"9a82bc8c563b185dacbd0c92a102201ed9f3ba74d6d9220e6e41e94c1f952f86","club-74a700ed2b4b8e9b.webmanifest":"74a700ed2b4b8e9b58a269ae9739cde243a824eda37af209e061725ca0658855","index.html":"6fd3006f1f69fbbf97f042ea6f63508deb6f6a4e4b18d4cf56fa8a8c06d537c0"}, BUILD='c272ed9b1928b372fa3526bbcc6d26f52da538d4a618d2bbeeecb23a218b9709';
 // FILES and BUILD are injected by scripts/build-beta.cjs.
 const root=self.registration.scope;
 const prefix='finger-ride:'+root+':';
