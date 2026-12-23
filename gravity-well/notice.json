@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-23",
+  "notices": [
+    {
+      "id": "gravity-road-rebrand-v171",
+      "icon": "🚀",
+      "action": "library",
+      "juniorSafe": true,
+      "expiresAt": "2027-06-30T23:59:59Z",
+      "copy": {
+        "ko": "Gravity Road · Space Library v2 오픈! 12종 우주 지식 카드를 탐험해 보세요",
+        "en": "Gravity Road · Space Library v2 is live! Explore 12 illustrated space cards",
+        "es": "Gravity Road · ¡Space Library v2 disponible! Explora 12 tarjetas espaciales",
+        "fr": "Gravity Road · Space Library v2 disponible ! Découvrez 12 cartes spatiales",
+        "ja": "Gravity Road · 宇宙図書館 v2 公開！12種のイラスト宇宙カードを探索しよう"
+      }
+    }
+  ]
+}
