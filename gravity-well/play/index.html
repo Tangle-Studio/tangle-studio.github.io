@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>플레이 가이드 | Gravity Road</title>
+  <meta name="description" content="Gravity Road에서 노란 POD를 발사하고, 비행 중 중력 노드를 전환해 첫 별 항구까지 배송하는 방법을 알아보세요." />
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <style>
+    :root { color-scheme: dark; --bg:#05060f; --panel:#0d1020; --line:#ffffff21; --text:#f1f5f9; --muted:#bac7d9; --gold:#fde68a; --cyan:#7dd3fc; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--text); background:radial-gradient(ellipse at top,#191631 0%,var(--bg) 56%); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main, header, footer { max-width:940px; margin:auto; padding-inline:clamp(18px,4vw,32px); }
+    header { padding-top:24px; }
+    nav { display:flex; align-items:center; flex-wrap:wrap; gap:8px 20px; padding-bottom:16px; border-bottom:1px solid var(--line); font-size:14px; }
+    a { color:var(--cyan); text-underline-offset:.24em; }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--cyan); outline-offset:5px; }
+    nav a { color:var(--muted); text-decoration:none; }
+    nav a[aria-current="page"] { color:var(--gold); font-weight:700; }
+    .hero { padding:48px 0 22px; }
+    h1,h2,h3,p,figure { margin:0; }
+    h1 { font-size:clamp(32px,6vw,56px); letter-spacing:-.045em; line-height:1.12; color:var(--gold); }
+    h2 { font-size:clamp(21px,4vw,29px); letter-spacing:-.025em; }
+    h3 { font-size:16px; line-height:1.4; }
+    .intro { font-size:16px; color:var(--muted); margin-top:9px; }
+    .badge img { display:block; height:44px; width:auto; }
+    .badge { display:inline-block; border-radius:8px; margin-top:16px; }
+    section { padding:22px 0; }
+    .sequence { list-style:none; padding:0; margin:15px 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(6px,2vw,14px); }
+    .frame { overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+    .frame img { display:block; width:100%; height:auto; aspect-ratio:44/65; }
+    .frame figcaption { display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; padding:clamp(6px,1.5vw,13px); }
+    .frame strong { font-size:clamp(12px,2vw,17px); line-height:1.3; }
+    .step-number { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; font-weight:800; font-size:12px; color:#08101c; background:var(--gold); }
+    .frame:nth-child(2) .step-number { background:var(--cyan); }
+    .frame:nth-child(3) .step-number { background:#86efac; }
+    .demo { margin-top:14px; }
+    .demo summary { width:fit-content; cursor:pointer; color:var(--cyan); padding:8px 12px; border:1px solid var(--line); border-radius:9px; }
+    .demo video { display:block; width:min(100%,340px); margin-top:12px; border-radius:12px; }
+    .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+    .card { overflow:hidden; border-radius:14px; border:1px solid var(--line); background:var(--panel); }
+    .card img { display:block; width:100%; height:auto; aspect-ratio:640/276; object-fit:contain; background:#0a1226; }
+    .card figcaption { padding:11px 14px 13px; }
+    .card h3 { color:var(--cyan); }
+    .card p { margin-top:3px; color:var(--muted); font-size:14px; }
+    .video { padding:22px; border:1px solid var(--line); border-radius:18px; background:var(--panel); }
+    .video button { margin:12px 0 8px; padding:10px 16px; border:1px solid var(--line); color:var(--text); background:#25273d; border-radius:8px; font:inherit; cursor:pointer; }
+    .player iframe { display:block; width:min(100%,340px); aspect-ratio:9/16; border:0; border-radius:12px; margin-top:14px; }
+    footer { padding-top:14px; padding-bottom:36px; color:var(--muted); }
+    footer p { border-top:1px solid var(--line); padding-top:18px; font-size:14px; }
+    @media(max-width:620px) {
+      .hero { padding-top:27px; }
+      .card figcaption { padding:9px; }
+      .card h3 { font-size:14px; }
+      .card p { font-size:12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Gravity Road 메뉴">
+      <a href="../">Gravity Road 소개</a>
+      <a href="./" aria-current="page">플레이 가이드</a>
+      <a href="../support/">고객지원</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="guide">
+      <h1 id="guide">중력을 바꿔 새 항로를 여세요</h1>
+      <p class="intro">당기고, 탭하고, 초록 별까지.</p>
+      <a class="badge" href="https://apps.apple.com/app/id6850281936">
+        <img src="../assets/app-store-ko.svg" width="143" height="44" alt="iPhone용 Gravity Road를 App Store에서 다운로드" />
+      </a>
+    </section>
+
+    <section aria-labelledby="first-run">
+      <h2 id="first-run">첫 배송 · Gravity Relay</h2>
+      <ol class="sequence">
+        <li class="frame">
+          <figure>
+            <img src="./media/aim.jpg" width="440" height="650" alt="노란 POD를 뒤로 당기면 점선 예상 궤적이 초록 항구 쪽으로 뻗습니다. 조준하고 손을 뗍니다." />
+            <figcaption><span class="step-number" aria-hidden="true">1</span><strong>POD 당겨 발사</strong></figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <img src="./media/switch.jpg" width="440" height="650" alt="비행 중 가운데 중력 노드를 탭하자 파란 인력 노드가 분홍 척력 노드로 바뀝니다." />
+            <figcaption><span class="step-number" aria-hidden="true">2</span><strong>노드 탭 · + ↔ −</strong></figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <img src="./media/delivery.jpg" width="440" height="650" alt="POD가 목적지에 닿아 배송에 성공하고, 지나온 궤적이 해도에 남습니다." />
+            <figcaption><span class="step-number" aria-hidden="true">3</span><strong>도착 · 항로 기록</strong></figcaption>
+          </figure>
+        </li>
+      </ol>
+      <details class="demo">
+        <summary>실제 플레이 시연 · 6초</summary>
+        <video controls playsinline preload="none" poster="./media/aim.jpg" aria-label="POD 발사와 노드 전환으로 첫 배송에 성공하는 무음 시연">
+          <source src="./media/relay-demo.mp4" type="video/mp4" />
+        </video>
+      </details>
+    </section>
+
+    <!-- Set data-youtube-id to the verified trailer ID once the channel has uploaded it. -->
+    <section class="video" id="trailer" data-youtube-id="" aria-labelledby="trailer-title" hidden>
+      <h2 id="trailer-title">30초 플레이 영상</h2>
+      <button type="button">영상 재생</button>
+      <p><a id="youtube-watch">YouTube에서 보기</a></p>
+      <div class="player"></div>
+    </section>
+
+    <section aria-labelledby="modes">
+      <h2 id="modes">네 가지 게임 모드</h2>
+      <div class="cards">
+        <figure class="card"><img src="./media/relay.png" alt="POD에서 초록 항구를 향해 꺾이는 궤적" width="640" height="276" loading="lazy" /><figcaption><h3 lang="en">Gravity Relay</h3><p>별과 별을 잇는 배송</p></figcaption></figure>
+        <figure class="card"><img src="./media/sort.png" alt="파랑과 분홍 코어가 서로 다른 포털로 향하는 경로" width="640" height="276" loading="lazy" /><figcaption><h3 lang="en">Singularity Sort</h3><p>같은 색 포털로 분류</p></figcaption></figure>
+        <figure class="card"><img src="./media/hop.png" alt="탐사선이 중력장에 연결되어 위쪽 궤도로 도약" width="640" height="276" loading="lazy" /><figcaption><h3 lang="en">Orbital Hop</h3><p>누르고 떼어 스윙바이</p></figcaption></figure>
+        <figure class="card"><img src="./media/sandbox.png" alt="블랙홀과 펄서가 있는 자유 궤도" width="640" height="276" loading="lazy" /><figcaption><h3 lang="en">Core Sandbox</h3><p>블랙홀로 궤도 실험</p></figcaption></figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="discover">
+      <h2 id="discover">첫 배송 이후</h2>
+      <div class="cards">
+        <figure class="card"><img src="./media/library.webp" alt="천체의 질량으로 휘어진 시공간 격자" width="480" height="200" loading="lazy" /><figcaption><h3>우주 도서관</h3><p>우주 지식 카드 12종</p></figcaption></figure>
+        <figure class="card"><img src="./media/trophy.webp" alt="첫 10항로 개척 트로피의 별빛 등대 문양" width="194" height="194" loading="lazy" /><figcaption><h3>첫 10항로 개척</h3><p>배송 누적 10회로 해금</p></figcaption></figure>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p><a href="../">Gravity Road 소개 및 출시 정보</a> · <a href="../privacy/">개인정보처리방침</a></p>
+  </footer>
+  <script>
+    const trailer = document.querySelector('#trailer');
+    const videoId = trailer.dataset.youtubeId;
+    if (/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+      trailer.hidden = false;
+      trailer.querySelector('#youtube-watch').href = 'https://www.youtube.com/watch?v=' + videoId;
+      const play = trailer.querySelector('button');
+      play.addEventListener('click', () => {
+        const player = document.createElement('iframe');
+        player.title = 'Gravity Road 30초 플레이 영상';
+        player.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1';
+        player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        player.allowFullscreen = true;
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        trailer.querySelector('.player').append(player);
+        play.hidden = true;
+        player.focus();
+      }, {once:true});
+    }
+  </script>
+</body>
+</html>
