@@ -8,6 +8,7 @@
   <meta property="og:title" content="Gravity Road: Starlane Voyage | TANGLE STUDIO" />
   <meta property="og:image" content="https://tangle-studio.github.io/gravity-well/assets/feature-graphic.png" />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./assets/navigation.css" />
   <style>
     :root {
       --bg: #05060f;
@@ -28,13 +29,6 @@
       line-height: 1.65;
     }
     .wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 72px; }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 36px;
-      font-size: 13px;
-    }
-    .topbar a { color: var(--muted); text-decoration: none; font-weight: 600; }
-    .topbar a:hover { color: var(--gold); }
     .top-nav { display: flex; gap: 16px; flex-wrap: wrap; }
     .hero {
       display: grid; grid-template-columns: 128px 1fr; gap: 24px; align-items: center;
@@ -109,16 +103,18 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a href="../">← TANGLE STUDIO</a>
-      <nav class="top-nav">
-        <a href="./">Overview</a>
+  <header class="gravity-header">
+    <div class="gravity-header__inner">
+      <a class="gravity-header__studio" href="../"><span aria-hidden="true">←</span> TANGLE STUDIO</a>
+      <nav class="gravity-nav" aria-label="Gravity Road 메뉴">
+        <a href="./" aria-current="page">게임 소개</a>
         <a href="./play/">플레이 가이드</a>
-        <a href="./privacy/">Privacy Policy</a>
-        <a href="./support/">Support</a>
+        <a href="./support/">고객지원</a>
+        <a href="./privacy/">개인정보처리방침</a>
       </nav>
-    </header>
+    </div>
+  </header>
+  <div class="wrap">
 
     <div class="hero">
       <img class="hero-icon" src="./assets/icon.png" alt="Gravity Road App Icon" />

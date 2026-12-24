@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support — Gravity Road | TANGLE STUDIO</title>
   <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="stylesheet" href="../assets/navigation.css" />
   <style>
     :root {
       --bg: #05060f;
@@ -22,13 +23,6 @@
       line-height: 1.7;
     }
     .wrap { max-width: 820px; margin: 0 auto; padding: 28px 20px 72px; }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
-      font-size: 13px;
-    }
-    .topbar a { color: var(--muted); text-decoration: none; font-weight: 600; }
-    .topbar a:hover { color: var(--gold); }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px;
       padding: 28px; margin-bottom: 20px;
@@ -40,11 +34,18 @@
   </style>
 </head>
 <body>
+  <header class="gravity-header">
+    <div class="gravity-header__inner">
+      <a class="gravity-header__studio" href="../../"><span aria-hidden="true">←</span> TANGLE STUDIO</a>
+      <nav class="gravity-nav" aria-label="Gravity Road 메뉴">
+        <a href="../">게임 소개</a>
+        <a href="../play/">플레이 가이드</a>
+        <a href="../support/" aria-current="page">고객지원</a>
+        <a href="../privacy/">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
   <div class="wrap">
-    <header class="topbar">
-      <a href="../">← Gravity Road</a>
-      <a href="../privacy/">Privacy Policy</a>
-    </header>
 
     <div class="card">
       <h1>고객지원 &amp; FAQ (Support)</h1>

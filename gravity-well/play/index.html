@@ -6,17 +6,14 @@
   <title>플레이 가이드 | Gravity Road</title>
   <meta name="description" content="Gravity Road에서 노란 POD를 발사하고, 비행 중 중력 노드를 전환해 첫 별 항구까지 배송하는 방법을 알아보세요." />
   <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="stylesheet" href="../assets/navigation.css" />
   <style>
     :root { color-scheme: dark; --bg:#05060f; --panel:#0d1020; --line:#ffffff21; --text:#f1f5f9; --muted:#bac7d9; --gold:#fde68a; --cyan:#7dd3fc; }
     * { box-sizing:border-box; }
     body { margin:0; color:var(--text); background:radial-gradient(ellipse at top,#191631 0%,var(--bg) 56%); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    main, header, footer { max-width:940px; margin:auto; padding-inline:clamp(18px,4vw,32px); }
-    header { padding-top:24px; }
-    nav { display:flex; align-items:center; flex-wrap:wrap; gap:8px 20px; padding-bottom:16px; border-bottom:1px solid var(--line); font-size:14px; }
+    main, footer { max-width:940px; margin:auto; padding-inline:clamp(18px,4vw,32px); }
     a { color:var(--cyan); text-underline-offset:.24em; }
     a:focus-visible, button:focus-visible { outline:2px solid var(--cyan); outline-offset:5px; }
-    nav a { color:var(--muted); text-decoration:none; }
-    nav a[aria-current="page"] { color:var(--gold); font-weight:700; }
     .hero { padding:48px 0 22px; }
     h1,h2,h3,p,figure { margin:0; }
     h1 { font-size:clamp(32px,6vw,56px); letter-spacing:-.045em; line-height:1.12; color:var(--gold); }
@@ -57,12 +54,16 @@
   </style>
 </head>
 <body>
-  <header>
-    <nav aria-label="Gravity Road 메뉴">
-      <a href="../">Gravity Road 소개</a>
-      <a href="./" aria-current="page">플레이 가이드</a>
-      <a href="../support/">고객지원</a>
-    </nav>
+  <header class="gravity-header">
+    <div class="gravity-header__inner">
+      <a class="gravity-header__studio" href="../../"><span aria-hidden="true">←</span> TANGLE STUDIO</a>
+      <nav class="gravity-nav" aria-label="Gravity Road 메뉴">
+        <a href="../">게임 소개</a>
+        <a href="../play/" aria-current="page">플레이 가이드</a>
+        <a href="../support/">고객지원</a>
+        <a href="../privacy/">개인정보처리방침</a>
+      </nav>
+    </div>
   </header>
   <main>
     <section class="hero" aria-labelledby="guide">
