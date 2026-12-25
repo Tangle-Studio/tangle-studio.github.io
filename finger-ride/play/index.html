@@ -31,6 +31,8 @@ main {
   grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
   overflow: hidden;
 }
+#roadBanner { position:absolute; border-radius:6px; }
+#roadBanner:focus-visible { outline:3px solid #134b53; outline-offset:2px; }
 #sea { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; touch-action: none; }
 header {
   grid-area: 1 / 1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -259,11 +261,13 @@ dialog button { background: var(--ink); color: white; }
 }
 
 </style>
-  <meta name="finger-ride" content="beta.1-aedf690dad3e"><link rel="manifest" href="./club-74a700ed2b4b8e9b.webmanifest">
+  <meta name="finger-ride" content="beta.1-2cfecd13e08c"><link rel="manifest" href="./club-74a700ed2b4b8e9b.webmanifest">
     <link rel="icon" href="./club-35940c8ba38d8629.png"><link rel="apple-touch-icon" href="./club-35940c8ba38d8629.png"></head>
   <body>
     <main>
       <canvas id="sea" aria-label="주행 조작 영역"></canvas>
+      <a id="roadBanner" hidden href="https://redsunjin.github.io/.github/tree-3d.html" target="_blank" rel="noopener noreferrer"
+         title="Gravity Road 광고 · 그루로 이동 (새 탭)" aria-label="Gravity Road 광고 · 그루로 이동 (새 탭)"></a>
       <header id="clubHeader"><strong id="club">Pado Board Club</strong>
         <nav><a id="homeLink" href="#home" hidden>종목 홈</a>
           <button id="help" hidden>타는 법</button>
@@ -1796,7 +1800,7 @@ function clubPrints(){
   <path d="M1 6 Q39 10 79 5 T168 3 M1 42 Q39 45 86 39 T168 38" fill="none" stroke="#cc7343" stroke-width="2"/>
   <path d="M169 0 V42" stroke="#678178" stroke-width="2"/>
   `+g('translate(33 25) rotate(-16) scale(.85)',orbit('#196069','#fff3d1'))+
-  txt(53,29,'GRAVITY WELL',14.4,'#174a52','textLength="106" lengthAdjust="spacingAndGlyphs"')+
+  txt(53,29,'GRAVITY ROAD',14.4,'#174a52','textLength="106" lengthAdjust="spacingAndGlyphs"')+
   ad(137,-17,'#486a61',.95)+
   g('translate(217 5)',`
   <path d="M26 22 13 36 25 36 52 21" fill="#9c5037"/>
@@ -1837,7 +1841,7 @@ function clubPrints(){
   <path d="M10 29Q11 22 15 22H85Q90 22 91 29L94 48H8Z" fill="#365664"/>
   <path d="M33 22V48M68 22V48" stroke="#bc6a51" stroke-width="3"/><path d="M13 22H87" stroke="#fff1da" stroke-width="2"/>
   <path d="M15 83 H89" stroke="#435765" stroke-width="4"/>
-  `+g('translate(19 64) rotate(-12) scale(.61)',orbit('#fff4cc','#bc5e45'))+txt(33,68,'GRAVITY WELL',9.5,'#ffedc5','textLength="65" lengthAdjust="spacingAndGlyphs"')+ad(39,27,'#fff1d2',.92))
+  `+g('translate(19 64) rotate(-12) scale(.61)',orbit('#fff4cc','#bc5e45'))+txt(33,68,'GRAVITY ROAD',9.5,'#ffedc5','textLength="65" lengthAdjust="spacingAndGlyphs"')+ad(39,27,'#fff1d2',.92))
   const skim=g('translate(284 340)',`
   <path d="M5 93 145 122 148 129 1 102Z" fill="#915337" opacity=".18"/>
   <path d="M65 4V103" stroke="#8c5c3e" stroke-width="4"/>
@@ -1870,7 +1874,7 @@ function clubPrints(){
 </script>
     <script>
 'use strict';
-// Standalone, local artwork. No ad network, click targets, timers or persistent counters.
+// Standalone, local artwork. Only the first home banner links out, on user activation.
 function createClubPromos(){
   const art=clubPrints();
   function source(body,viewBox){
@@ -1899,13 +1903,30 @@ function createClubPromos(){
   const attempts=new Set(), wins=new Set();
   let active='home',intro=true;
   const header=document.getElementById('clubHeader'), lobby=document.getElementById('lobby');
-  let top=0,limit=0;
+  const banner=document.getElementById('roadBanner');
+  let top=0,limit=0,lastBox='';
+  // Use the same CSS pixel coordinates as the plane and banner on the canvas.
+  // The birds and the empty sky around them are not part of the link.
+  function placeBanner(left,y,width){
+    if(!width){
+      if(!banner.hidden)banner.hidden=true;
+      return;
+    }
+    const scale=width/307;
+    const box='left:'+left+'px;top:'+(y+19*scale)+'px;width:'+width+'px;height:'+79*scale+'px';
+    if(lastBox!==box){
+      banner.style.cssText=box;
+      lastBox=box;
+    }
+    if(banner.hidden)banner.hidden=false;
+  }
   const observe=new ResizeObserver(()=>{
     top=header.getBoundingClientRect().bottom+4;
     limit=lobby.getBoundingClientRect().top;
   });
   observe.observe(header);observe.observe(lobby);
   function route(home){
+    banner.hidden=true;
     if(!home)intro=false;
     active=home&&intro?'home':null;
     stamp.hidden=true;
@@ -1928,14 +1949,18 @@ function createClubPromos(){
   // All coordinates are in CSS pixels. Skip a small or obstructed placement.
   // The landscape deck starts at 56% of the viewport.
   function scenery(g,w,h,kind,side){
-    if(active!==kind||!top||w<310||h<270)return;
+    if(active!==kind)return;
     const image=scenes[kind];
-    if(!image?.complete||!image.naturalWidth)return;
+    if(!top||w<310||h<270||!image?.complete||!image.naturalWidth){
+      if(kind==='home')placeBanner();
+      return;
+    }
+
     let width,left,y;
     const ratio=image.naturalHeight/image.naturalWidth;
     if(kind==='home'){
       width=Math.min(400,w*.70,(Math.min(limit,h*.29)-top)/ratio);
-      if(width<194)return;
+      if(width<194){placeBanner();return}
       left=w*.09;
       y=Math.max(top,Math.min(h*.105,limit-width*ratio-3));
     }else if(kind==='surf'){
@@ -1957,7 +1982,10 @@ function createClubPromos(){
       if(width<84)return;
       left=w*.967-width;y=h*.66;
     }
-    if(y<top-1||y+width*ratio>h)return;
+    if(y<top-1||y+width*ratio>h){
+      if(kind==='home')placeBanner();
+      return;
+    }
     if(kind==='snow'){
       // Span the mountain even when a wide screen limits the cabin size.
       const anchorX=width*91/440,anchorY=y+width*31/440;
@@ -1967,6 +1995,7 @@ function createClubPromos(){
       g.strokeStyle='#536873';g.lineWidth=1.7;g.stroke();g.restore();
     }
     g.drawImage(image,left,y,width,width*ratio);
+    if(kind==='home')placeBanner(left,y,width);
   }
   return {route,start,result,scenery};
 }
