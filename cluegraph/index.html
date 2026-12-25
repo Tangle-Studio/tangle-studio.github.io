@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>탐구노트 ClueGraph | TANGLE STUDIO</title>
+  <meta name="description" content="단서와 가설을 실로 엮는 로컬 퍼스트 시각적 GraphRAG 탐구노트 & WebRTC E2EE P2P 공동 탐구 앱. Visual GraphRAG study note with BYOK AI partner and zero-server P2P sync." />
+  <meta property="og:title" content="탐구노트 ClueGraph | TANGLE STUDIO" />
+  <meta property="og:description" content="일상 메모장처럼 3초 만에 기록하고, 단서와 가설을 색깔 실로 연결해 생각을 구조화하는 시각적 GraphRAG 탐구노트." />
+  <meta property="og:image" content="https://tangle-studio.github.io/cluegraph/assets/feature-graphic.png" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./assets/navigation.css" />
+  <style>
+    :root {
+      --bg: #05060f;
+      --card: #0d1020;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #fde68a;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #151230 0%, var(--bg) 58%);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 72px; }
+    .top-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero {
+      display: grid; grid-template-columns: 128px 1fr; gap: 24px; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 28px; margin-bottom: 28px;
+    }
+    .hero-icon {
+      width: 128px; height: 128px; border-radius: 28px;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--amber);
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    h1 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--gold); }
+    .lead { color: #cbd5e1; font-size: 15px; margin-bottom: 14px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text);
+    }
+    .pill--free { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .banner {
+      width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border);
+      display: block; margin-bottom: 28px;
+    }
+    section { margin-bottom: 36px; }
+    h2 { font-size: 20px; margin-bottom: 14px; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    .card h3 { font-size: 14px; color: var(--cyan); margin-bottom: 6px; letter-spacing: 0.03em; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .card p + p { margin-top: 8px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
+      border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--border); color: var(--text); background: rgba(255, 255, 255, 0.05);
+    }
+    .btn--primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0d17; border-color: transparent;
+    }
+    .store-links {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px;
+    }
+    .store-upcoming {
+      display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center;
+      gap: 2px 8px; min-height: 48px; padding: 8px 12px;
+      border: 1px solid var(--border); border-radius: 8px; color: var(--muted); font-size: 12px;
+    }
+    .store-upcoming strong { color: var(--text); font-size: 14px; }
+    .btn:hover { opacity: 0.92; }
+    .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 24px; margin-top: 40px;
+      font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      h1 { font-size: 26px; }
+      .pills, .store-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cluegraph-header">
+    <div class="cluegraph-header__inner">
+      <a class="cluegraph-header__studio" href="../"><span aria-hidden="true">←</span> TANGLE STUDIO</a>
+      <nav class="cluegraph-nav" aria-label="탐구노트 ClueGraph 메뉴">
+        <a href="./" aria-current="page">앱 소개</a>
+        <a href="./play/">플레이 가이드</a>
+        <a href="./support/">고객지원</a>
+        <a href="./privacy/">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+
+    <div class="hero">
+      <img class="hero-icon" src="./assets/icon.png" width="128" height="128" alt="탐구노트 ClueGraph 앱 아이콘" />
+      <div>
+        <div class="kicker">TANGLE STUDIO · v1.1.1</div>
+        <h1>탐구노트 ClueGraph</h1>
+        <p class="lead">
+          일상 메모장처럼 3초 만에 기록하고, 단서와 가설을 색깔 실로 엮어 시각적 GraphRAG 지식을 구축하는 로컬 퍼스트 탐구 앱.<br />
+          <span lang="en">Capture ideas in 3 seconds, connect clues and hypotheses with typed strings, and collaborate over zero-server E2EE P2P.</span>
+        </p>
+        <div class="pills">
+          <span class="pill pill--free">Free to Play</span>
+          <span class="pill">Local-First · Offline Ready</span>
+          <span class="pill">Visual GraphRAG &amp; BYOK AI</span>
+          <span class="pill">4 Languages (KO/JA/EN/ES)</span>
+        </div>
+        <div class="store-links" aria-label="플랫폼별 출시 상태">
+          <a class="btn btn--primary" href="./play/">플레이 가이드 보기</a>
+          <p class="store-upcoming">
+            <strong lang="en">Google Play</strong>
+            <span>Android 출시 예정</span>
+          </p>
+          <p class="store-upcoming">
+            <strong lang="en">App Store</strong>
+            <span>iOS 출시 예정</span>
+          </p>
+          <p class="store-upcoming">
+            <strong lang="en">Windows</strong>
+            <span>Desktop 출시 예정</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <img class="banner" src="./assets/feature-graphic.png" width="1024" height="500" alt="탐구노트 ClueGraph 공식 배너" />
+
+    <section aria-labelledby="whats-new">
+      <h2 id="whats-new">1.1.1 새 소식 / What’s New</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>4개 언어 지원 &amp; 즉시 전환 / 4-Language Support</h3>
+          <p>한국어, 일본어, 영어, 스페인어를 앱 상단에서 즉시 전환할 수 있으며, Android 기기별 언어 설정(<code>localeConfig</code>)과 자연스럽게 연동됩니다.</p>
+          <p lang="en">Switch seamlessly between Korean, Japanese, English, and Spanish right from the top bar, with Android per-app language support.</p>
+        </div>
+        <div class="card">
+          <h3>무서버 P2P 공동 탐구 &amp; QR 초대 / Zero-Server P2P Sync</h3>
+          <p>회원가입이나 중앙 서버 없이 WebRTC 종단간 암호화(E2EE)로 스마트폰·태블릿·PC 간 실시간 공동 탐구와 QR 코드 초대를 지원합니다.</p>
+          <p lang="en">Collaborate in real time across Android, tablets, and PCs over end-to-end encrypted WebRTC with one-tap QR invites and offline JSON backups.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Core Features / 주요 특징</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>4 Card Types &amp; Verification</h3>
+          <p>단서·팩트(흰색), 가설·메모(노란색), 개념·인물(파란색), 결론·인사이트(초록색) 4가지 카드로 생각을 구분하고, 팩트 카드에 출처 URL과 검증 상태를 기록합니다.</p>
+        </div>
+        <div class="card">
+          <h3>3 Typed Strings &amp; Trace Mode</h3>
+          <p>확정·근거(빨간 실선), 가설·추론(노란 점선), 모순·반박(파란 점선)으로 논리 관계를 연결하고, 증거 추적(Trace Mode)으로 핵심 서브그래프만 집중 조명합니다.</p>
+        </div>
+        <div class="card">
+          <h3>Visual GraphRAG Export</h3>
+          <p>전체 탐구노트 또는 추적된 서브그래프를 Markdown 프롬프트, 지식 트리플, Graph JSON 형식으로 원클릭 복사해 외부 AI에 정확한 맥락으로 공급합니다.</p>
+        </div>
+        <div class="card">
+          <h3>Built-in BYOK AI Partner</h3>
+          <p>Gemini, OpenAI, Claude, 로컬 Ollama 등 본인의 API 키(BYOK)를 연결해 논리 빈틈 점검, 카드 자동 추출, 반박 가설 생성을 지원합니다. 키는 기기 로컬에만 보관됩니다.</p>
+        </div>
+        <div class="card">
+          <h3>Zero-Server E2EE P2P &amp; QR</h3>
+          <p>초대 링크의 <code>#hash</code> 키를 이용한 WebRTC E2EE 동기화로 중앙 서버 없이 실시간 공동 탐구가 가능하며, 개인 서랍·AI 대화·API 키는 절대 공유되지 않습니다.</p>
+        </div>
+        <div class="card">
+          <h3>Local-First &amp; Offline Backup</h3>
+          <p>로그인 없이 오프라인에서 즉시 모든 탐구노트가 기기(IndexedDB)에 저장되며, <code>.cluegraph.json</code> 파일로 언제든 안전하게 백업하고 복원할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Legal &amp; Support / 법적 고지 및 지원</h2>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="./privacy/">개인정보처리방침 / Privacy Policy</a>
+        <a class="btn" href="./support/">고객지원 &amp; FAQ / Support</a>
+        <a class="btn" href="mailto:redsunjin@gmail.com">Contact: redsunjin@gmail.com</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 TANGLE STUDIO · 탐구노트 ClueGraph (<code>studio.tangle.cluegraph</code>)</span>
+      <div class="top-nav">
+        <a href="./privacy/">Privacy Policy</a>
+        <a href="./support/">Support</a>
+        <a href="../">TANGLE STUDIO</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — 탐구노트 ClueGraph | TANGLE STUDIO</title>
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="stylesheet" href="../assets/navigation.css" />
+  <style>
+    :root {
+      --bg: #05060f;
+      --card: #0d1020;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #fde68a;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 20px 72px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 28px; margin-bottom: 20px;
+    }
+    h1 { font-size: 26px; color: var(--gold); margin-bottom: 8px; }
+    h2 { font-size: 17px; color: var(--cyan); margin: 20px 0 8px; }
+    p { font-size: 14.5px; color: #cbd5e1; margin-bottom: 10px; }
+    a { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <header class="cluegraph-header">
+    <div class="cluegraph-header__inner">
+      <a class="cluegraph-header__studio" href="../../"><span aria-hidden="true">←</span> TANGLE STUDIO</a>
+      <nav class="cluegraph-nav" aria-label="탐구노트 ClueGraph 메뉴">
+        <a href="../">앱 소개</a>
+        <a href="../play/">플레이 가이드</a>
+        <a href="../support/" aria-current="page">고객지원</a>
+        <a href="../privacy/">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+
+    <div class="card">
+      <h1>고객지원 &amp; FAQ (Support)</h1>
+      <p>탐구노트 ClueGraph 이용 중 버그 제보, 기능 제안, 기타 문의가 있으시면 언제든 이메일로 연락해 주세요.</p>
+      <p><strong>Support Email:</strong> <a href="mailto:redsunjin@gmail.com">redsunjin@gmail.com</a></p>
+
+      <h2>Q. 오프라인에서도 사용할 수 있나요?</h2>
+      <p>네. ClueGraph는 로컬 퍼스트(Local-First) 앱으로 회원가입이나 인터넷 연결 없이도 모든 탐구노트 작성, 카드·실 연결, 증거 추적, GraphRAG 추출 기능을 오프라인에서 바로 사용할 수 있습니다. (BYOK AI 호출과 P2P 공동 탐구에는 네트워크 연결이 필요합니다.)</p>
+
+      <h2>Q. 언어는 어디서 바꿀 수 있나요?</h2>
+      <p>앱 상단 헤더의 언어 전환 버튼에서 한국어, 일본어, 영어, 스페인어를 즉시 변경할 수 있으며, Android에서는 기기별 앱 언어 설정과도 연동됩니다.</p>
+
+      <h2>Q. 입력한 AI API 키는 안전한가요?</h2>
+      <p>네. Gemini, OpenAI, Claude, Ollama 등 BYOK API 키는 사용자의 기기 로컬 저장소에만 보관되며, 개발자 서버로 전송되거나 P2P 방에 공유되지 않습니다.</p>
+
+      <h2>Q. 데이터를 백업하거나 완전히 삭제하려면 어떻게 하나요?</h2>
+      <p>노트 메뉴에서 <code>.cluegraph.json</code> 파일로 오프라인 백업·복원이 가능합니다. 기기에 저장된 모든 로컬 데이터를 삭제하려면 기기 설정에서 앱 데이터를 지우거나 앱을 제거하시면 즉시 완전히 삭제됩니다.</p>
+
+      <h2>문의와 삭제 요청</h2>
+      <p>TANGLE STUDIO에 오류를 알려 주실 때는 기기 모델, 앱 버전, 재현 순서를 함께 적어 주세요. 비밀번호나 API 키 등 민감한 정보는 보내지 마세요. 지원 이메일은 문의 처리가 끝나거나 삭제를 요청하시면 지체 없이 삭제합니다.</p>
+
+      <div lang="en">
+        <h2>Support &amp; Data Deletion (English)</h2>
+        <p>ClueGraph works offline without an account. Network access is only required when calling your configured BYOK AI provider or joining an optional WebRTC E2EE P2P room. You can back up notes anytime as <code>.cluegraph.json</code> files, and clearing app storage or uninstalling the app permanently removes all local data.</p>
+        <p>For support, email TANGLE STUDIO at <a href="mailto:redsunjin@gmail.com">redsunjin@gmail.com</a> with your device model, app version, and steps to reproduce the issue. Please never send API keys or passwords. Support emails are deleted without delay once resolved or upon request.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

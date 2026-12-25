@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — 탐구노트 ClueGraph | TANGLE STUDIO</title>
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="stylesheet" href="../assets/navigation.css" />
+  <style>
+    :root {
+      --bg: #05060f;
+      --card: #0d1020;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #fde68a;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 20px 72px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 28px; margin-bottom: 24px;
+    }
+    h1 { font-size: 26px; color: var(--gold); margin-bottom: 6px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+    h2 { font-size: 17px; color: var(--cyan); margin: 22px 0 8px; }
+    p, li { font-size: 14.5px; color: #cbd5e1; margin-bottom: 8px; }
+    ul { padding-left: 20px; margin-bottom: 10px; }
+    a { color: var(--gold); }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px;
+      border-radius: 999px; background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4); color: #6ee7b7; margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="cluegraph-header">
+    <div class="cluegraph-header__inner">
+      <a class="cluegraph-header__studio" href="../../"><span aria-hidden="true">←</span> TANGLE STUDIO</a>
+      <nav class="cluegraph-nav" aria-label="탐구노트 ClueGraph 메뉴">
+        <a href="../">앱 소개</a>
+        <a href="../play/">플레이 가이드</a>
+        <a href="../support/">고객지원</a>
+        <a href="../privacy/" aria-current="page">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+
+    <article class="card">
+      <span class="badge">Local-First · No Login</span>
+      <h1>개인정보처리방침 (Privacy Policy)</h1>
+      <p class="meta">
+        앱 이름: 탐구노트 ClueGraph (<code>studio.tangle.cluegraph</code>) · 개발사: TANGLE STUDIO · 시행일: 2026-12-25
+      </p>
+
+      <p><strong>탐구노트 ClueGraph</strong>(이하 "앱")는 사용자의 개인정보를 최우선으로 보호하는 <strong>로컬 퍼스트(Local-First)</strong> 애플리케이션입니다. 계정 등록 없이 오프라인에서도 모든 핵심 기능을 사용할 수 있습니다.</p>
+
+      <h2>1. 개인정보 수집 및 저장</h2>
+      <p>본 앱은 회원가입이나 로그인을 요구하지 않으며, 개발자가 운영하는 서버로 사용자의 이름, 이메일, 위치정보, 탐구노트 데이터를 수집하거나 전송하지 않습니다. 모든 탐구노트·카드·실·메모·채팅 기록과 언어 설정은 사용자의 기기 내부 저장소(IndexedDB / LocalStorage)에만 보관됩니다.</p>
+
+      <h2>2. BYOK AI API 키 처리</h2>
+      <p>사용자가 내장 AI 파트너 기능을 위해 직접 입력한 API 키(Gemini, OpenAI, Claude, Ollama 등)는 기기 로컬 저장소에만 보관됩니다. AI 요청 시 개발자 중계 서버를 거치지 않고 사용자가 선택한 해당 AI 제공사로만 직접 전송됩니다.</p>
+
+      <h2>3. P2P 공동 탐구 (선택 기능)</h2>
+      <p>사용자가 명시적으로 P2P 공유 방을 열거나 참여하는 경우, 초대 링크의 해시(<code>#hash</code>)에 포함된 암호화 키를 이용해 WebRTC 종단간 암호화(E2EE) 방식으로 참여자 기기 간에만 노트 그래프가 동기화됩니다. 개인 탐구 서랍(Inbox), AI 대화 기록, API 키는 동기화되지 않습니다.</p>
+
+      <h2>4. 제3자 광고 및 분석 SDK</h2>
+      <p>현재 배포 빌드에는 제3자 광고 SDK나 사용자 행동 추적·분석 도구가 포함되어 있지 않습니다. 향후 정책이나 기능이 변경되는 경우 개정일과 함께 이 페이지에 사전 안내합니다.</p>
+
+      <h2>5. 데이터 보관 및 삭제</h2>
+      <p>기기 로컬에 저장된 모든 탐구노트와 설정은 앱 데이터 삭제 또는 앱 제거 시 기기에서 즉시 완전히 삭제됩니다. 중요한 노트는 <code>.cluegraph.json</code> 백업 파일로 직접 보관할 수 있습니다. 이메일로 고객지원을 문의하신 경우 회신 및 문제 해결에 필요한 기간만 보관하며, 처리가 끝나거나 삭제를 요청하시면 지체 없이 삭제합니다.</p>
+
+      <h2>6. 문의처</h2>
+      <p>
+        개인정보처리방침에 관한 문의나 지원 이메일 삭제 요청은 아래 연락처로 문의해 주세요.<br />
+        이메일: <a href="mailto:redsunjin@gmail.com">redsunjin@gmail.com</a>
+      </p>
+    </article>
+
+    <article class="card" lang="en">
+      <h1>Privacy Policy (English)</h1>
+      <p class="meta">
+        App: ClueGraph (<code>studio.tangle.cluegraph</code>) · Developer: TANGLE STUDIO · Effective December 25, 2026
+      </p>
+
+      <p><strong>ClueGraph</strong> is a <strong>Local-First</strong> application designed with privacy by default. You can use all core features offline without creating an account.</p>
+
+      <h2>1. No Personal Data Collection</h2>
+      <p>ClueGraph requires no account or login and does not collect, store, or transmit personal information or study notes to developer-operated servers. All study notes, cards, strings, chats, and language preferences remain strictly in your device's local storage (IndexedDB / LocalStorage).</p>
+
+      <h2>2. BYOK AI API Keys</h2>
+      <p>If you choose to configure your own AI API key (Gemini, OpenAI, Claude, or local Ollama), it is stored solely on your device and sent directly to the AI provider you selected without passing through any developer relay server.</p>
+
+      <h2>3. Optional P2P Collaboration</h2>
+      <p>When you explicitly open or join a P2P room, note graphs sync directly between peers over WebRTC with end-to-end encryption (E2EE) using encryption keys kept in the invite URL <code>#hash</code>. Your personal Inbox, AI chat history, and API keys are never synced.</p>
+
+      <h2>4. Third-Party Advertising &amp; Analytics</h2>
+      <p>The current release contains no third-party advertising SDKs or behavioral analytics trackers. If future releases introduce changes, we will update this page with the revised effective date.</p>
+
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>Uninstalling the app or clearing app storage permanently removes all local data from your device. You may export offline backups as <code>.cluegraph.json</code> files at any time. If you contact us by email for support, we keep your message only while resolving your request and delete it without delay once resolved or upon your request.</p>
+
+      <h2>6. Contact Us</h2>
+      <p>
+        If you have any questions about this Privacy Policy or wish to request deletion of support correspondence, please contact us at:<br />
+        Email: <a href="mailto:redsunjin@gmail.com">redsunjin@gmail.com</a>
+      </p>
+    </article>
+  </div>
+</body>
+</html>
