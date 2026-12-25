@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="PC 및 태블릿 3분할 탐구노트 워크스페이스">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.2" fill="#D6CFC2"/>
+    </pattern>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Dark Frame -->
+  <rect width="960" height="600" fill="#0B1120"/>
+  <text x="480" y="34" text-anchor="middle" fill="#E2E8F0" font-size="16" font-weight="700" font-family="'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif">PC · 태블릿 3분할 워크스페이스: 서랍 · 무한 캔버스 · 증거 추적</text>
+
+  <!-- App Window -->
+  <rect x="24" y="52" width="912" height="524" rx="16" fill="#F5F2EB" stroke="#334155" stroke-width="2"/>
+
+  <!-- Top Header Bar -->
+  <path d="M24 68 a16 16 0 0 1 16 -16 h880 a16 16 0 0 1 16 16 v32 h-912 z" fill="#FAF8F4"/>
+  <line x1="24" y1="100" x2="936" y2="100" stroke="#E5E0D5" stroke-width="1.5"/>
+  <rect x="40" y="64" width="24" height="24" rx="6" fill="#1F2937"/>
+  <circle cx="48" cy="73" r="2.5" fill="#F87171"/>
+  <circle cx="56" cy="73" r="2.5" fill="#FBBF24"/>
+  <circle cx="52" cy="80" r="2.5" fill="#34D399"/>
+  <text x="74" y="81" fill="#1F2937" font-size="14" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">ClueGraph</text>
+  <text x="150" y="81" fill="#6B7280" font-size="11.5" font-family="'Pretendard',-apple-system,sans-serif">탐구노트 · 증거 추적 모드</text>
+
+  <!-- Header Legend Pills -->
+  <rect x="590" y="65" width="84" height="22" rx="11" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="632" y="80" text-anchor="middle" fill="#DC2626" font-size="10.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">― 확정·근거</text>
+  <rect x="682" y="65" width="84" height="22" rx="11" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="724" y="80" text-anchor="middle" fill="#D97706" font-size="10.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">-- 가설·추론</text>
+  <rect x="774" y="65" width="84" height="22" rx="11" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="816" y="80" text-anchor="middle" fill="#2563EB" font-size="10.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">·· 모순·반박</text>
+  <rect x="866" y="65" width="54" height="22" rx="11" fill="#1F2937"/>
+  <text x="893" y="80" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">한국어</text>
+
+  <!-- Left Sidebar: Inbox -->
+  <rect x="24" y="100" width="176" height="476" fill="#FAF8F4"/>
+  <line x1="200" y1="100" x2="200" y2="576" stroke="#E5E0D5" stroke-width="1.5"/>
+  <text x="40" y="126" fill="#6B7280" font-size="11" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">탐구 서랍 · QUICK MEMO</text>
+  <rect x="38" y="138" width="148" height="32" rx="8" fill="#1F2937"/>
+  <text x="112" y="158" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">+ 단서 · 팩트 추가</text>
+  <rect x="38" y="182" width="148" height="44" rx="8" fill="#FFFFFF" stroke="#E5E0D5"/>
+  <text x="48" y="201" fill="#1F2937" font-size="11" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">AIS 항적 캡처 메모</text>
+  <text x="48" y="216" fill="#6B7280" font-size="9.5" font-family="'Pretendard',-apple-system,sans-serif">방금 저장 · 캔버스로 드래그</text>
+  <rect x="38" y="236" width="148" height="44" rx="8" fill="#FFFFFF" stroke="#E5E0D5"/>
+  <text x="48" y="255" fill="#1F2937" font-size="11" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">통신사 공식 장애 보고서</text>
+  <text x="48" y="270" fill="#6B7280" font-size="9.5" font-family="'Pretendard',-apple-system,sans-serif">출처 URL 첨부됨</text>
+  <rect x="38" y="290" width="148" height="44" rx="8" fill="#FFFFFF" stroke="#E5E0D5"/>
+  <text x="48" y="309" fill="#1F2937" font-size="11" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">기상청 해역 파고 데이터</text>
+  <text x="48" y="324" fill="#6B7280" font-size="9.5" font-family="'Pretendard',-apple-system,sans-serif">팩트 검증 완료</text>
+
+  <!-- Center Canvas Background -->
+  <rect x="200" y="100" width="520" height="476" fill="url(#dots)"/>
+
+  <!-- Right Inspector Panel -->
+  <rect x="720" y="100" width="216" height="476" fill="#FAF8F4"/>
+  <line x1="720" y1="100" x2="720" y2="576" stroke="#E5E0D5" stroke-width="1.5"/>
+  <text x="736" y="126" fill="#6B7280" font-size="11" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">카드 인스펙터 · TRACE</text>
+  <rect x="736" y="138" width="184" height="86" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="748" y="158" fill="#047857" font-size="10.5" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">결론 · 인사이트 (추적 기준)</text>
+  <text x="748" y="178" fill="#1F2937" font-size="12" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">인위적 외부 충격 유력</text>
+  <text x="748" y="196" fill="#4B5563" font-size="10" font-family="'Pretendard',-apple-system,sans-serif">연결된 근거 2건 · 반박 1건</text>
+  <text x="748" y="212" fill="#059669" font-size="10" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">서브그래프 4개 카드 추적 중</text>
+
+  <rect x="736" y="238" width="184" height="106" rx="10" fill="#FFFFFF" stroke="#E5E0D5"/>
+  <text x="748" y="258" fill="#1F2937" font-size="11" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">연결된 실 목록</text>
+  <text x="748" y="280" fill="#DC2626" font-size="10.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">● 확정·근거 ← 케이블 절단 시점</text>
+  <text x="748" y="302" fill="#D97706" font-size="10.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">● 가설·추론 ← 선박 닻 끌림</text>
+  <text x="748" y="324" fill="#2563EB" font-size="10.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">● 모순·반박 ← 기상청 파고 기록</text>
+
+  <!-- CARDS (4 Types) -->
+  <!-- Card 1 (Fact): Top-Left, Pin at (332, 148) -->
+  <g filter="url(#shadow)">
+    <rect x="232" y="148" width="200" height="114" rx="12" fill="#FFFFFF" stroke="#E5E0D5" stroke-width="1.5"/>
+    <rect x="246" y="164" width="66" height="18" rx="9" fill="#FEF2F2"/>
+    <text x="279" y="176" text-anchor="middle" fill="#DC2626" font-size="10" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">단서 · 팩트</text>
+    <rect x="366" y="164" width="52" height="18" rx="9" fill="#ECFDF5"/>
+    <text x="392" y="176" text-anchor="middle" fill="#059669" font-size="9.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">근거 확인</text>
+    <text x="246" y="204" fill="#1F2937" font-size="13" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">해저 케이블 절단 시점</text>
+    <text x="246" y="224" fill="#4B5563" font-size="10.5" font-family="'Pretendard',-apple-system,sans-serif">공식 통신사 장애 로그 기준</text>
+    <text x="246" y="240" fill="#4B5563" font-size="10.5" font-family="'Pretendard',-apple-system,sans-serif">03:14 UTC 동시 신호 두절 확인</text>
+  </g>
+
+  <!-- Card 2 (Hypothesis): Top-Right, Pin at (588, 172) -->
+  <g filter="url(#shadow)">
+    <rect x="488" y="172" width="200" height="114" rx="12" fill="#FEF9C3" stroke="#FDE047" stroke-width="1.5"/>
+    <rect x="502" y="188" width="66" height="18" rx="9" fill="#FEF08A"/>
+    <text x="535" y="200" text-anchor="middle" fill="#B45309" font-size="10" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">가설 · 메모</text>
+    <text x="502" y="228" fill="#1F2937" font-size="13" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">선박 닻 끌림 추정</text>
+    <text x="502" y="248" fill="#4B5563" font-size="10.5" font-family="'Pretendard',-apple-system,sans-serif">AIS 항적 상 인근 저속 항해 선박</text>
+    <text x="502" y="264" fill="#4B5563" font-size="10.5" font-family="'Pretendard',-apple-system,sans-serif">정지 구간과 시간·좌표 일치 가능</text>
+  </g>
+
+  <!-- Card 3 (Entity): Bottom-Left, Pin at (332, 412) -->
+  <g filter="url(#shadow)">
+    <rect x="232" y="412" width="200" height="114" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <rect x="246" y="428" width="66" height="18" rx="9" fill="#DBEAFE"/>
+    <text x="279" y="440" text-anchor="middle" fill="#1D4ED8" font-size="10" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">개념 · 인물</text>
+    <text x="246" y="468" fill="#1F2937" font-size="13" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">해양 기상청 파고 기록</text>
+    <text x="246" y="488" fill="#4B5563" font-size="10.5" font-family="'Pretendard',-apple-system,sans-serif">당시 해역 파고 1.2m로 평온,</text>
+    <text x="246" y="504" fill="#4B5563" font-size="10.5" font-family="'Pretendard',-apple-system,sans-serif">자연 기상 악화 요인은 배제 가능</text>
+  </g>
+
+  <!-- Card 4 (Conclusion): Bottom-Right, Pin at (588, 412) -->
+  <g filter="url(#shadow)">
+    <rect x="488" y="412" width="200" height="114" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+    <rect x="502" y="428" width="76" height="18" rx="9" fill="#D1FAE5"/>
+    <text x="540" y="440" text-anchor="middle" fill="#047857" font-size="10" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">결론 · 인사이트</text>
+    <text x="502" y="468" fill="#1F2937" font-size="13" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">인위적 외부 충격 유력</text>
+    <text x="502" y="488" fill="#4B5563" font-size="10.5" font-family="'Pretendard',-apple-system,sans-serif">기상 요인 배제 및 복수 팩트 교차</text>
+    <text x="502" y="504" fill="#4B5563" font-size="10.5" font-family="'Pretendard',-apple-system,sans-serif">검증 결과 추가 AIS 정밀 조사 필요</text>
+  </g>
+
+  <!-- TYPED STRINGS (Exact Pin-to-Pin Coordinates!) -->
+  <!-- 1. Hypothesis (amber dashed): Pin1 (332,148) -> Pin2 (588,172) -->
+  <path d="M 332 148 Q 460 124 588 172" fill="none" stroke="#D97706" stroke-width="2.8" stroke-dasharray="8 6" stroke-linecap="round"/>
+  <!-- 2. Support (red solid): Pin1 (332,148) -> Pin4 (588,412) -->
+  <path d="M 332 148 C 395 245 505 335 588 412" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+  <!-- 3. Contradict (blue dotted): Pin3 (332,412) -> Pin2 (588,172) -->
+  <path d="M 332 412 C 415 335 505 250 588 172" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <!-- 4. Hypothesis to Conclusion: Pin2 (588,172) -> Pin4 (588,412) subtle right curve -->
+  <path d="M 588 172 C 668 250 668 335 588 412" fill="none" stroke="#D97706" stroke-width="2.2" stroke-dasharray="6 6" opacity="0.7"/>
+
+  <!-- Edge Labels -->
+  <rect x="424" y="132" width="66" height="20" rx="10" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="457" y="146" text-anchor="middle" fill="#B45309" font-size="10" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">가설·추론</text>
+
+  <rect x="462" y="296" width="66" height="20" rx="10" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="495" y="310" text-anchor="middle" fill="#DC2626" font-size="10" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">확정·근거</text>
+
+  <rect x="372" y="318" width="66" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="405" y="332" text-anchor="middle" fill="#1D4ED8" font-size="10" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">모순·반박</text>
+
+  <!-- PINS (On top of strings) -->
+  <circle cx="332" cy="148" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="588" cy="172" r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="332" cy="412" r="6" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="588" cy="412" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+</svg>

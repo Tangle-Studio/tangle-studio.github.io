@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="BYOK AI 파트너 및 GraphRAG 원클릭 추출 화면">
+  <defs>
+    <pattern id="dots-ai" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.2" fill="#D6CFC2"/>
+    </pattern>
+    <filter id="shadow-ai" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="600" fill="#0B1120"/>
+  <text x="480" y="34" text-anchor="middle" fill="#E2E8F0" font-size="16" font-weight="700" font-family="'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif">BYOK AI 파트너 논리 빈틈 점검 &amp; 원클릭 GraphRAG 추출</text>
+
+  <!-- App Window -->
+  <rect x="24" y="52" width="912" height="524" rx="16" fill="#F5F2EB" stroke="#334155" stroke-width="2"/>
+
+  <!-- Top Bar -->
+  <path d="M24 68 a16 16 0 0 1 16 -16 h880 a16 16 0 0 1 16 16 v32 h-912 z" fill="#FAF8F4"/>
+  <line x1="24" y1="100" x2="936" y2="100" stroke="#E5E0D5" stroke-width="1.5"/>
+  <rect x="40" y="64" width="24" height="24" rx="6" fill="#1F2937"/>
+  <circle cx="48" cy="73" r="2.5" fill="#F87171"/>
+  <circle cx="56" cy="73" r="2.5" fill="#FBBF24"/>
+  <circle cx="52" cy="80" r="2.5" fill="#34D399"/>
+  <text x="74" y="81" fill="#1F2937" font-size="14" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">ClueGraph</text>
+  <text x="150" y="81" fill="#6B7280" font-size="11.5" font-family="'Pretendard',-apple-system,sans-serif">AI 에이전트 · GraphRAG 추출</text>
+  <rect x="760" y="65" width="160" height="22" rx="11" fill="#FEF3C7" stroke="#FCD34D"/>
+  <text x="840" y="80" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">BYOK 키 로컬 보관 중</text>
+
+  <!-- Left/Center Mini Canvas -->
+  <rect x="24" y="100" width="496" height="476" fill="url(#dots-ai)"/>
+
+  <!-- Node A: Pin (156, 152) -->
+  <g filter="url(#shadow-ai)">
+    <rect x="56" y="152" width="200" height="106" rx="12" fill="#FFFFFF" stroke="#E5E0D5" stroke-width="1.5"/>
+    <rect x="70" y="168" width="64" height="18" rx="9" fill="#FEF2F2"/>
+    <text x="102" y="180" text-anchor="middle" fill="#DC2626" font-size="10" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">단서 · 팩트</text>
+    <text x="70" y="206" fill="#1F2937" font-size="12.5" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">해저 케이블 절단 시점</text>
+    <text x="70" y="226" fill="#4B5563" font-size="10" font-family="'Pretendard',-apple-system,sans-serif">03:14 UTC 통신사 장애 로그 확인</text>
+    <text x="70" y="242" fill="#DC2626" font-size="9.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">⚠ 출처 URL 미입력</text>
+  </g>
+
+  <!-- Node B (AI Audit Post-it): Pin (392, 206) -->
+  <g filter="url(#shadow-ai)">
+    <rect x="292" y="206" width="200" height="114" rx="12" fill="#FEF9C3" stroke="#F59E0B" stroke-width="2"/>
+    <rect x="306" y="222" width="96" height="18" rx="9" fill="#FDE047"/>
+    <text x="354" y="234" text-anchor="middle" fill="#92400E" font-size="9.5" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">⚡ AI 빈틈 질문</text>
+    <text x="306" y="260" fill="#1F2937" font-size="12.5" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">1차 원문 출처 보강 필요</text>
+    <text x="306" y="280" fill="#4B5563" font-size="10" font-family="'Pretendard',-apple-system,sans-serif">팩트 카드에 원문 링크를 추가하면</text>
+    <text x="306" y="296" fill="#4B5563" font-size="10" font-family="'Pretendard',-apple-system,sans-serif">결론 신뢰도가 높아집니다.</text>
+  </g>
+
+  <!-- Node C (Conclusion): Pin (264, 418) -->
+  <g filter="url(#shadow-ai)">
+    <rect x="164" y="418" width="200" height="106" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+    <rect x="178" y="434" width="76" height="18" rx="9" fill="#D1FAE5"/>
+    <text x="216" y="446" text-anchor="middle" fill="#047857" font-size="10" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">결론 · 인사이트</text>
+    <text x="178" y="472" fill="#1F2937" font-size="12.5" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">인위적 외부 충격 유력</text>
+    <text x="178" y="492" fill="#4B5563" font-size="10" font-family="'Pretendard',-apple-system,sans-serif">추가 AIS 항적 및 원문 교차 검증</text>
+  </g>
+
+  <!-- Exact Pin-to-Pin Strings -->
+  <path d="M 156 152 Q 280 150 392 206" fill="none" stroke="#D97706" stroke-width="2.6" stroke-dasharray="7 5"/>
+  <path d="M 156 152 C 156 270 210 350 264 418" fill="none" stroke="#DC2626" stroke-width="2.8"/>
+  <path d="M 392 206 C 392 310 330 365 264 418" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-dasharray="4 6"/>
+
+  <!-- Pins -->
+  <circle cx="156" cy="152" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="392" cy="206" r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="264" cy="418" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- Right AI & GraphRAG Panel -->
+  <rect x="520" y="100" width="416" height="476" fill="#FAF8F4"/>
+  <line x1="520" y1="100" x2="520" y2="576" stroke="#E5E0D5" stroke-width="1.5"/>
+
+  <!-- Panel Tabs -->
+  <rect x="540" y="118" width="376" height="34" rx="10" fill="#EFECE4"/>
+  <text x="604" y="140" text-anchor="middle" fill="#6B7280" font-size="11.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">카드 편집</text>
+  <text x="728" y="140" text-anchor="middle" fill="#6B7280" font-size="11.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">AI 에이전트</text>
+  <rect x="794" y="122" width="118" height="26" rx="8" fill="#FFFFFF"/>
+  <text x="853" y="139" text-anchor="middle" fill="#1F2937" font-size="11.5" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">GraphRAG 추출</text>
+
+  <!-- Stats Row -->
+  <rect x="540" y="166" width="116" height="62" rx="10" fill="#FFFFFF" stroke="#E5E0D5"/>
+  <text x="598" y="195" text-anchor="middle" fill="#1F2937" font-size="20" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">12</text>
+  <text x="598" y="215" text-anchor="middle" fill="#6B7280" font-size="10.5" font-family="'Pretendard',-apple-system,sans-serif">노드 (단서)</text>
+
+  <rect x="670" y="166" width="116" height="62" rx="10" fill="#FFFFFF" stroke="#E5E0D5"/>
+  <text x="728" y="195" text-anchor="middle" fill="#1F2937" font-size="20" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">15</text>
+  <text x="728" y="215" text-anchor="middle" fill="#6B7280" font-size="10.5" font-family="'Pretendard',-apple-system,sans-serif">엣지 (실)</text>
+
+  <rect x="800" y="166" width="116" height="62" rx="10" fill="#FFFFFF" stroke="#E5E0D5"/>
+  <text x="858" y="195" text-anchor="middle" fill="#1F2937" font-size="20" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">~640</text>
+  <text x="858" y="215" text-anchor="middle" fill="#6B7280" font-size="10.5" font-family="'Pretendard',-apple-system,sans-serif">예상 토큰</text>
+
+  <!-- Export Code Box -->
+  <rect x="540" y="242" width="376" height="176" rx="12" fill="#FFFFFF" stroke="#E5E0D5"/>
+  <text x="556" y="266" fill="#1F2937" font-size="11.5" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">에이전트 MD · 지식 트리플 · Graph JSON</text>
+  <rect x="826" y="250" width="76" height="24" rx="6" fill="#1F2937"/>
+  <text x="864" y="266" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">원클릭 복사</text>
+  <line x1="540" y1="282" x2="916" y2="282" stroke="#E5E0D5"/>
+  <text x="556" y="306" fill="#374151" font-size="11" font-family="Consolas,monospace"># Study Graph Context</text>
+  <text x="556" y="328" fill="#374151" font-size="11" font-family="Consolas,monospace">- [FACT] 해저 케이블 장애 로그</text>
+  <text x="556" y="350" fill="#374151" font-size="11" font-family="Consolas,monospace">- [HYPOTHESIS] 선박 닻 끌림 추정</text>
+  <text x="556" y="372" fill="#DC2626" font-size="11" font-family="Consolas,monospace">- (케이블 장애) --[확정·근거]--&gt; (외부 충격)</text>
+  <text x="556" y="394" fill="#2563EB" font-size="11" font-family="Consolas,monospace">- (파고 1.2m) --[모순·반박]--&gt; (기상 악화)</text>
+
+  <!-- AI Audit Summary Box -->
+  <rect x="540" y="432" width="376" height="122" rx="12" fill="#FEFCE8" stroke="#FDE047" stroke-width="1.5"/>
+  <text x="558" y="458" fill="#92400E" font-size="12.5" font-weight="800" font-family="'Pretendard',-apple-system,sans-serif">⚡ AI 논리 빈틈 점검 완료 (Gemini / OpenAI / Claude / Ollama)</text>
+  <text x="558" y="484" fill="#78350F" font-size="11.5" font-family="'Pretendard',-apple-system,sans-serif">• 출처 URL이 누락된 팩트 카드 1건 발견</text>
+  <text x="558" y="506" fill="#78350F" font-size="11.5" font-family="'Pretendard',-apple-system,sans-serif">• 근거 실이 부족한 가설 카드 1건 발견</text>
+  <text x="558" y="530" fill="#B45309" font-size="11.5" font-weight="700" font-family="'Pretendard',-apple-system,sans-serif">→ 캔버스에 질문 포스트잇 자동 부착 완료</text>
+</svg>

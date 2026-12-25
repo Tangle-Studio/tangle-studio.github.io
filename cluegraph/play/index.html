@@ -36,8 +36,7 @@
     .legend-list strong { color:var(--text); }
     .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
     .card { overflow:hidden; border-radius:14px; border:1px solid var(--line); background:var(--panel); }
-    .card img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; background:#0a1226; }
-    .card--contain img { object-fit:contain; }
+    .card img { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; background:#0B1120; }
     .card figcaption { padding:12px 14px 14px; }
     .card h3 { color:var(--cyan); }
     .card p { margin-top:4px; color:var(--muted); font-size:14px; }
@@ -129,31 +128,31 @@
       <h2 id="workspaces">주요 워크스페이스 &amp; 기능</h2>
       <div class="cards">
         <figure class="card">
-          <img src="./media/mode-workspace.png" alt="PC와 태블릿에서 3분할 워크스페이스로 탐구노트를 구조화하는 화면" width="2752" height="2064" loading="lazy" />
+          <img src="./media/mode-workspace.svg" alt="PC와 태블릿에서 3분할 워크스페이스로 탐구노트를 구조화하는 화면" width="960" height="600" loading="lazy" />
           <figcaption>
             <h3>PC · 태블릿 3분할 탐구노트</h3>
-            <p>좌측 탐구 서랍, 중앙 무한 캔버스, 우측 AI 파트너로 넓은 화면에서 증거 추적(Trace Mode)까지 한눈에 작업합니다.</p>
+            <p>좌측 탐구 서랍, 중앙 무한 캔버스, 우측 카드 인스펙터로 넓은 화면에서 증거 추적(Trace Mode)까지 한눈에 작업합니다.</p>
           </figcaption>
         </figure>
         <figure class="card">
-          <img src="./media/mode-ai.png" alt="BYOK AI 에이전트와 GraphRAG 원클릭 추출 화면" width="2752" height="2064" loading="lazy" />
+          <img src="./media/mode-ai.svg" alt="BYOK AI 에이전트 논리 빈틈 점검 및 GraphRAG 원클릭 추출 화면" width="960" height="600" loading="lazy" />
           <figcaption>
             <h3>내장 AI 파트너 (BYOK) &amp; GraphRAG</h3>
             <p>Gemini, OpenAI, Claude, Ollama 키를 연결해 논리 빈틈을 점검하고 Markdown·트리플·JSON으로 즉시 추출합니다.</p>
           </figcaption>
         </figure>
         <figure class="card">
-          <img src="./media/mode-p2p.png" alt="WebRTC E2EE P2P 실시간 공동 탐구 및 QR 초대 화면" width="2752" height="2064" loading="lazy" />
+          <img src="./media/mode-p2p.svg" alt="WebRTC E2EE P2P 실시간 공동 탐구 및 QR 초대 화면" width="960" height="600" loading="lazy" />
           <figcaption>
             <h3>무서버 E2EE P2P 공동 탐구</h3>
             <p>계정이나 중앙 서버 없이 초대 링크·QR 스캔만으로 기기 간 암호화된 실시간 공동 탐구를 시작합니다.</p>
           </figcaption>
         </figure>
-        <figure class="card card--contain">
-          <img src="./media/mode-mobile-p2p.png" alt="모바일 QR 코드 스캔 초대 및 .cluegraph.json 백업 화면" width="1080" height="1920" loading="lazy" />
+        <figure class="card">
+          <img src="./media/mode-qr-backup.svg" alt="4개 국어 즉시 전환 및 .cluegraph.json 오프라인 백업 화면" width="960" height="600" loading="lazy" />
           <figcaption>
-            <h3>QR 초대 &amp; 오프라인 JSON 백업</h3>
-            <p>스마트폰에서 QR로 즉시 합류하거나 <code>.cluegraph.json</code> 파일로 내 탐구노트를 안전하게 보관·복원합니다.</p>
+            <h3>4개 언어 전환 &amp; 오프라인 JSON 백업</h3>
+            <p>한국어·일본어·영어·스페인어를 즉시 전환하고 <code>.cluegraph.json</code> 파일로 내 탐구노트를 안전하게 보관·복원합니다.</p>
           </figcaption>
         </figure>
       </div>
