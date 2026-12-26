@@ -552,13 +552,19 @@ main:has(#hud:not([hidden]),#review:not([hidden])) #passLink {display:none}
 }
 .waveActions button {padding-inline:4px;font-size:clamp(13px,3.6vw,16px);white-space:nowrap}
 .waveActions #waveRide {flex:1.35}
-#studio.watching #motionOpen,#studio.rehearsing>:not(#rehearsal) {display:none}
+#studio.watching :is(#motionOpen,#sectionRide),#studio.rehearsing>:not(#rehearsal) {display:none}
 #studio.rehearsing {background:#083c4bf5}
 .motionRow {display:flex;align-items:center;justify-content:space-between;gap:8px}
 #motionTitle {font-size:clamp(17px,4.9vw,23px);margin:0;letter-spacing:-.04em}
 #rehearsal button {font-size:14px;padding:7px 12px;min-height:42px;flex:1;white-space:nowrap}
 #rehearsal #motionClose {background:none;border:none;text-decoration:underline;text-underline-offset:4px;flex:none;padding-inline:6px}
-#rehearsal #motionRide {flex:1.4;background:#ffb674;color:var(--ink);border-color:#ffb674}
+#studio #sectionRide,#rehearsal #motionPractice {background:#bce6d6;color:var(--ink);border:1px solid #dcffe8}
+#rehearsal #motionPractice {background:#ffb674;border-color:#ffb674}
+#rehearsal .motionRow:last-child,.waveActions {gap:5px}
+#rehearsal .motionRow:last-child button,.waveActions button {padding-inline:4px;letter-spacing:-.035em}
+@media(max-width:380px),(max-height:540px){
+  #rehearsal .motionRow:last-child button,.waveActions button {font-size:12px;padding-inline:2px}
+}
 .motionHands {justify-content:center;margin-top:9px;font-size:14px;font-weight:bold;color:#c9eada}
 .motionDeck {position:relative;width:min(68%,245px);height:68px;border-radius:50% / 48%;border:2px solid #ffd7ac;
   background:linear-gradient(#ba805b 48%,#ffe6bb 49% 51%,#935939 52%)}
@@ -586,8 +592,11 @@ main:has(#hud:not([hidden]),#review:not([hidden])) #passLink {display:none}
   #studio.rehearsing {padding:6px 12px max(8px,env(safe-area-inset-bottom))}
 }
 
+#panel.sectionResult #longerLine {color:var(--paper);background:#14525b}
+#panel.sectionResult #tag {display:inline-block;background:#073b4af0;padding:4px 10px;border-radius:14px}
+
 </style>
-  <meta name="finger-ride" content="beta.1-3635bc0a9f58"><link rel="manifest" href="./club-74a700ed2b4b8e9b.webmanifest">
+  <meta name="finger-ride" content="beta.1-c2b46c1c4a93"><link rel="manifest" href="./club-74a700ed2b4b8e9b.webmanifest">
     <link rel="icon" href="./club-35940c8ba38d8629.png"><link rel="apple-touch-icon" href="./club-35940c8ba38d8629.png"></head>
   <body>
     <main>
@@ -677,7 +686,7 @@ main:has(#hud:not([hidden]),#review:not([hidden])) #passLink {display:none}
           <div role="group" aria-label="연속 목표" id="waveGoal"><b>연속 목표</b><button>3턴</button><button>6턴</button><button>자유</button></div>
         </div>
         <div class="wavePrefs"><label><input type="checkbox" id="waveHints" checked> <span id="cueName">방향 안내</span></label><span id="waveBest"></span><button id="studioLocker">보관함</button></div>
-        <div class="waveActions"><button id="waveDemo">시범 보기</button><button id="motionOpen">구간 반복</button><button id="waveRide">연속 타기</button></div>
+        <div class="waveActions"><button id="waveDemo">시범 보기</button><button id="motionOpen">구간 시범</button><button id="sectionRide">구간 연습</button><button id="waveRide">연속 타기</button></div>
         <section id="rehearsal" hidden aria-labelledby="motionTitle">
           <div class="motionRow"><h2 id="motionTitle"></h2><button id="motionClose">편집으로</button></div>
           <div class="motionRow motionHands">
@@ -688,7 +697,7 @@ main:has(#hud:not([hidden]),#review:not([hidden])) #passLink {display:none}
           <div class="motionRow" id="motionSteps" role="group" aria-label="동작을 선택해 멈춰 보기"></div>
           <p id="motionCue"></p>
           <div class="motionRow"><input type="range" id="motionSeek" min="0" step="1" aria-label="구간 재생 시점"><span id="motionTime"></span></div>
-          <div class="motionRow"><button id="motionPlay">일시정지</button><button id="motionSpeed" title="재생 속도 변경">0.5배속</button><button id="motionRide">처음부터 타기</button></div>
+          <div class="motionRow"><button id="motionPlay">일시정지</button><button id="motionSpeed" title="재생 속도 변경">0.5배속</button><button id="motionRide">전체 타기</button><button id="motionPractice">직접 연습</button></div>
         </section>
       </section>
       <section id="review" hidden aria-label="내 주행 다시 보기">
@@ -2129,7 +2138,10 @@ function createRideEngine(){
       let cue=null;
       if(course){
         const feet=ride.feet;
-        if(first&&kind==='snow'&&!course.time&&(!planted||(feet.back.y+feet.front.y)/2<.12))continue;
+        if(first&&kind==='snow'&&!course.time){
+          const dir=course.slope?course.active.dir:1;
+          if(!planted||dir*(feet.back.y+feet.front.y)/2<.12)continue;
+        }
         const stage=course.stage;
         advanceCourse(course,feet,step,planted);
         if(first&&(kind==='skate'||kind==='skim')&&course.failure)course.lostContact=!planted;
@@ -3470,8 +3482,10 @@ function createWaveStudio(){
     demo=false;elapsed=0;s=newLine(profile.waves?.[slot]??profile);flash=0;
     get('studio').classList.remove('watching');
     if(profile.waves)showOrder(slot);
-    get('motionOpen').textContent=profile.waves?(slot+1)+'번 반복':'한 턴 반복';
-    get('waveDemo').textContent='시범 보기';
+    const part=profile.waves?(slot+1)+'번':'한 턴';
+    get('motionOpen').textContent=part+' 시범';
+    get('sectionRide').textContent=part+' 연습';
+    get('waveDemo').textContent='전체 시범';
     get('waveIntro').textContent=prompt();
   }
   function showOrder(active){
@@ -3511,9 +3525,9 @@ function createWaveStudio(){
     demo=false;
     for(const id of ['studio','lineStatus','editLine','longerLine','finishLine','designWave'])get(id).hidden=true;
   }
-  function open(isSet=false,goal,restored){
+  function open(isSet=false,goal,restored,selected=0){
     configureStudio(false);
-    prefs=isSet?sets:single;slot=0;
+    prefs=isSet?sets:single;slot=selected;
     const options=restored??designs.get(prefs)??read(prefs);
     get('studio').classList.toggle('setMode',isSet);
     get('waveTitle').textContent=isSet?'파도 세트':'나만의 파도';
@@ -3546,29 +3560,32 @@ function createWaveStudio(){
       }
     }
   }
-  function start(){
-    demo=false;previous=0;get('studio').classList.remove('watching');
+  function start(entry){
+    demo=false;previous=entry?.ride.links??0;get('studio').classList.remove('watching');
     get('studio').hidden=true;
     get('finishLine').hidden=false;
     get('lineStatus').hidden=false;
     get('waveSteps').hidden=true;
-    get('club').textContent='연속 서핑';
+    get('club').textContent=entry?'서핑 연습':'연속 서핑';
     last=0;travel=0;
-    startRide('casual');
+    startRide('casual',entry);
   }
   function hud(){
     const direct=isDirect();
-    const goal=profile.goal;
+    const goal=drill?0:profile.goal;
     const waiting=!s.time;
     const guided=get('waveHints').checked;
-    const down=direct&&s.links?'손을 떼지 않고 다시 아래로 밀어요.':direct?'두 손가락을 나란히 대고 함께 아래로 밀어요.':
+    const down=direct&&s.links&&!drill?'손을 떼지 않고 다시 아래로 밀어요.':direct?'두 손가락을 나란히 대고 함께 아래로 밀어요.':
       source==='mouse'?'누른 채 처음 위치보다 아래로 끌어요.':source==='wheel'?'아래로 스크롤하세요.':'↓ 키를 누르거나 바다를 아래로 끌어요.';
     const up=direct?'손을 떼지 말고 처음 닿은 자리보다 위로 밀어요.':
       source==='mouse'?'처음 누른 위치보다 위로 끌어요.':source==='wheel'?'위로 스크롤하세요.':'↑ 키로 바꾸거나 처음 누른 위치보다 위로 끌어요.';
-    let title=waiting?'아래로 움직이면 출발':s.phase===0?(s.links?'다시 아래로':'아래로 속도 모으기'):
+    let title=waiting?'아래로 움직이면 출발':s.phase===0?(s.links&&!drill?'다시 아래로':'아래로 속도 모으기'):
       s.phase===1?'지금 위로 돌아서기':'위로 계속';
     let hint=s.phase===2?'파도 어깨까지 올라가면 한 턴이 완성돼요.':s.phase===1?up:down;
-    if(s.set){
+    if(drill&&s.set){
+      const forecast=description(s.wave);
+      if(get('setForecast').textContent!==forecast)get('setForecast').textContent=forecast;
+    }else if(s.set){
       const next=s.transfer?.incoming??s.set.waves[(s.links+1)%3];
       const lastWave=goal&&s.links+1===goal;
       const forecast=s.transfer?'곧 '+(s.links+1)+'번째 · '+description(next):
@@ -3588,7 +3605,7 @@ function createWaveStudio(){
       clubSound.cue('hang');pulse(10);
     }
     const target=goal||(s.set?room.progress('surf').next:0);
-    const count=target&&(goal||s.links<target)?s.links+' / '+target+unit():s.links+unit()+' 연속';
+    const count=drill?drill.label:target&&(goal||s.links<target)?s.links+' / '+target+unit():s.links+unit()+' 연속';
     if(get('lineCount').textContent!==count)get('lineCount').textContent=count;
     if(get('goal').textContent!==title)get('goal').textContent=title;
     if(get('hint').textContent!==hint)get('hint').textContent=hint;
@@ -3596,7 +3613,7 @@ function createWaveStudio(){
     get('bar').style.width=(100*Math.max(0,fill))+'%';
     get('readout').textContent=s.time.toFixed(1)+'초 · 속도 '+Math.round(s.speed*100)+
       (s.links&&goal?' · 직전 턴 '+s.lastTurn.toFixed(2)+'초':'')+
-      (goal||s.transfer?'':' · 막대는 흰물과의 여유')+(s.time-s.legStart>=9?' · 턴 제한 '+Math.ceil(12-s.time+s.legStart)+'초':'');
+      (goal||s.transfer||drill?'':' · 막대는 흰물과의 여유')+(s.time-s.legStart>=9?' · 턴 제한 '+Math.ceil(12-s.time+s.legStart)+'초':'');
   }
   function end(){
     const win=s.result==='complete', stopped=s.result==='stop';
@@ -3676,7 +3693,12 @@ function slopeHUD(c,sourceName){
   const action=snowAction(part.dir<0?1:c.stage?2:0,sourceName);
   const guided=el('waveHints').checked;
   let title=slopePrompt(part),hint=action;
-  if(!c.time){
+  if(!c.time&&drill){
+    title=part.dir<0?'↑ 위로 기울이면 출발':'↓ 아래로 기울이면 출발';
+    if(part.dir*stanceOf(s.feet).rail<-.12)title='반대예요 · '+slopePrompt(part);
+    hint=direct?(contactCount<2?'두 손가락을 보드에 나란히 놓아요.':action):
+      (part.dir<0?'↑ 키를 누르거나 보드 중앙을 위로 끌어요.':'↓ 키를 누르거나 보드 중앙을 아래로 끌어요.');
+  }else if(!c.time){
     [title,hint]=snowLesson(c,sourceName,contactCount);
   }else if(direct&&contactCount<2){
     title='두 손가락을 다시 놓아요';hint=action;
@@ -3691,13 +3713,13 @@ function slopeHUD(c,sourceName){
   }
   const text=(id,v)=>{if(el(id).textContent!==v)el(id).textContent=v};
   el('hint').classList.toggle('wrongEdge',guided&&c.snowIssue==='wrong');
-  text('lineCount',room.counter('snow',c.cleared,c.slope.goal));
+  text('lineCount',drill?'구간 연습':room.counter('snow',c.cleared,c.slope.goal));
   text('setForecast',part.index+1+'번 · '+gradeNames[part.grade]+' · '+turnNames[part.length]);
   text('goal',title);text('hint',hint);
   el('bar').style.width=100*c.progress+'%';
   const seconds=(part.gate-c.distance)/c.speed;
   const edge=Math.min(100,Math.floor(100*c.edgeDistance/part.required));
-  text('readout',!c.time?'기울이면 출발 · 첫 턴은 아래로':'깃발까지 약 '+seconds.toFixed(1)+'초 · 기울기 유지 '+edge+'%');
+  text('readout',!c.time?(drill?'깃발까지 기울기를 유지해요.':'기울이면 출발 · 첫 턴은 아래로'):'깃발까지 약 '+seconds.toFixed(1)+'초 · 기울기 유지 '+edge+'%');
 }
 function slopeResult(c,sourceName){
   const label={wrong:'반대쪽으로 돌았어요',lift:'손이 떨어졌어요',late:'방향 전환이 늦었어요',
@@ -3849,7 +3871,7 @@ function beachHUD(c,sourceName){
     title='수평으로 미끄러지기';hint=Math.abs(rail)>.15?level:'감속 신호가 뜰 때까지 유지해요.';
   }
   const text=(id,v)=>{if(el(id).textContent!==v)el(id).textContent=v};
-  text('lineCount',room.counter('skim',c.cleared,c.beach.goal));
+  text('lineCount',drill?'구간 연습':room.counter('skim',c.cleared,c.beach.goal));
   text('setForecast',part.index+1+'번 · '+waterPaces[part.pace]+' · '+stopRanges[part.range]);
   text('goal',title);text('hint',hint);
   el('bar').style.width=100*c.progress+'%';
@@ -4063,10 +4085,11 @@ function createTrackStudio(kind){
   }
   function idle(){
     demo=false;elapsed=0;el('studio').classList.remove('watching');
-    el('waveDemo').textContent='시범 보기';
+    el('waveDemo').textContent='전체 시범';
     el('waveIntro').textContent=config.intro[goals.indexOf(design.goal)];
     highlight(slot);
-    el('motionOpen').textContent=(slot+1)+'번 반복';
+    el('motionOpen').textContent=(slot+1)+'번 시범';
+    el('sectionRide').textContent=(slot+1)+'번 연습';
     s=newRide('sim');course=begin(design,slot);
     if(beach)course.tide=.78;
     if(kind==='skate')course.distance=course.active.signal-[.34,.62,.90][course.active.gap];
@@ -4097,10 +4120,10 @@ function createTrackStudio(kind){
     el('waveRide').textContent=design.goal?design.goal+unit+' 도전':'자유 · '+room.progress(kind).next+unit+' 목표';
     idle();
   }
-  function open(goal,restored){
+  function open(goal,restored,selected=0){
     configureStudio(config);
     const current=restored??options??read(prefs);
-    slot=0;el('club').textContent=place;
+    slot=selected;el('club').textContent=place;
     el('waveTitle').textContent=config.title;
     el('swapWater').textContent=config.swap[0];
     el('waveHints').checked=current?.hints!==false;
@@ -4143,12 +4166,12 @@ function createTrackStudio(kind){
       }
     }
   }
-  function start(){
+  function start(entry){
     demo=false;previous=0;last=0;travel=0;
     el('studio').classList.remove('watching');el('studio').hidden=true;
     el('finishLine').hidden=false;el('lineStatus').hidden=false;el('waveSteps').hidden=true;
     el('hud').classList.add('trackHud');
-    startRide('sim');course=begin(design);showFeet();hud();
+    startRide('sim');course=entry?.c??begin(design);showFeet();hud();
   }
   function hud(){
     const c=course,part=c.active;
@@ -4168,8 +4191,8 @@ function createTrackStudio(kind){
     const remain=Math.max(0,(part.signal-c.distance)/c.speed);
     const progress=c.stage===2?.62+.38*c.air/flightTime:.62*(1-remain*c.speed/part.approach);
     const text=(id,value)=>{if(el(id).textContent!==value)el(id).textContent=value};
-    text('lineCount',room.counter(kind,c.cleared,design.goal));
-    text('setForecast',part.index+1+'번 '+names[part.obstacle]+(c.upcoming?' · 다음 '+names[c.upcoming.obstacle]:' · 마지막'));
+    text('lineCount',drill?drill.label:room.counter(kind,c.cleared,design.goal));
+    text('setForecast',part.index+1+'번 '+names[part.obstacle]+(drill?'':c.upcoming?' · 다음 '+names[c.upcoming.obstacle]:' · 마지막'));
     text('goal',title);text('hint',hint);
     el('bar').style.width=100*clamp(progress,0,1)+'%';
     const status=!c.time?'출발 대기':c.stage===0?'분필선까지 '+remain.toFixed(1)+'초':
@@ -4500,20 +4523,50 @@ function demoStep(ride,c){
   return 0;
 }
 
-// Run the lead-in locally so later sections start with the actual incoming
-// momentum, edge and tide. Only keep the requested section in memory.
-function rehearseSection(design,begin,slot){
+// Derive the same entry for watching and riding. No live input, audio, review
+// frames or achievements from the simulated approach reach the player's run.
+function sectionEntry(design,begin,slot){
+  if(!Number.isInteger(slot)||slot<0||slot>((begin||design.waves)?2:0))return null;
   const ride=begin?newRide('sim'):newLine(design);
   const c=begin?begin(design):null;
+  for(let tick=0;tick<rideHz*16*(slot+1)&&!(c||ride).result;tick++){
+    if((c?c.active.index:ride.links)===slot)return {ride,c};
+    demoStep(ride,c);
+  }
+  return null;
+}
+function playableSection(design,begin,slot){
+  const entry=sectionEntry(design,begin,slot);
+  if(!entry)return null;
+  const {ride,c}=entry;
+  if(c){
+    // Keep the incoming board motion and geometry. Reset the input and local
+    // clock for the normal launch interlock. A null successor ends on success.
+    ride.feet=neutralFeet();
+    c.upcoming=null;c.time=0;c.cleared=0;c.previousInput=0;
+    if(c.slope){c.entry=0;c.snowIssue=''}
+    if(c.beach)c.totalError=c.lastError=0;
+    else c.totalDelay=c.lastDelay=0;
+  }else{
+    // Skip the unsteerable glide, keeping the moving wave's time origin.
+    while(ride.transfer)demoStep(ride,null);
+    ride.wave=Object.freeze({...ride.wave,startTime:(ride.wave.startTime??0)-ride.time,goal:slot+1});
+    ride.time=ride.legStart=ride.lastTurn=0;
+  }
+  return entry;
+}
+function rehearseSection(design,begin,slot){
+  const entry=sectionEntry(design,begin,slot);
+  if(!entry)return null;
+  const {ride,c}=entry;
   const clip=makeReview(rideHz,16);
   const count=()=>c?c.cleared:ride.links;
   let flash=0;
-  for(let tick=0;tick<rideHz*16*(slot+1);tick++){
-    const active=(c?c.active.index:ride.links)===slot;
+  for(let tick=0;tick<rideHz*16;tick++){
     const phase=ride.phase;
     const lean=demoStep(ride,c);
     flash=phase===1&&ride.phase===2 ? .85 : Math.max(0,flash-1/rideHz);
-    if(active)clip.add(ride,c,lean,0,true,(c||ride).time,flash);
+    clip.add(ride,c,lean,0,true,(c||ride).time,flash);
     if(count()>slot)return clip;
     if((c||ride).result)break;
   }
@@ -4618,6 +4671,7 @@ function createRehearsal(){
   }
   el('motionOpen').onclick=open;
   el('motionClose').onclick=close;
+  el('motionPractice').onclick=()=>{close();startSection()};
   el('motionRide').onclick=()=>{close();editor().start()};
   play.onclick=()=>setPlaying(!playing);
   speed.onclick=()=>{rate=rate===1 ? .5 : 1;speed.textContent=rate+'배속'};
@@ -4645,19 +4699,85 @@ const studio=createWaveStudio();
 const courseEditors={skate:createTrackStudio('skate'),snow:createTrackStudio('snow'),skim:createTrackStudio('skim')};
 const designLinks={surf:['#waves','파도 설계 · 연속 타기'],skate:['#tracks','트랙 만들기'],
   snow:['#slopes','슬로프 만들기'],skim:['#beaches','물길 만들기']};
-let lineMode=false,trackMode=false;
+let lineMode=false,trackMode=false,drill=null;
 const editor=()=>trackMode?courseEditors[currentSport]:studio;
 el('swapWater').onclick=()=>editor().swap();
 el('basicSurf').onclick=()=>{window.location.hash=trackMode?currentSport:'surf'};
 el('waveHints').onchange=()=>editor().saveDesign();
 el('waveDemo').onclick=()=>editor().toggleDemo();
 el('waveRide').onclick=()=>editor().start();
+el('sectionRide').onclick=()=>startSection();
+function startSection(){
+  const slot=editor().slot(),profile=editor().profile();
+  const entry=playableSection(profile,trackMode?studioCourses[currentSport].begin:null,slot);
+  if(!entry){el('waveIntro').textContent='이 구간을 준비하지 못했어요.';return}
+  if(!drill){
+    const label=trackMode||profile.waves?(slot+1)+'번 연습':'한 턴 연습';
+    drill={label,slot,wins:0,attempts:0};
+  }
+  el('restart').textContent='이 구간 다시';
+  el('finishLine').textContent='연습 마치기';
+  editor().start(entry);
+}
+function clearSection(){
+  el('panel').classList.remove('sectionResult');
+  drill=null;
+  el('restart').textContent='처음부터';
+  el('finishLine').textContent='주행 마치기';
+}
+function retryLine(){
+  if(drill)startSection();
+  else editor().start();
+}
+function editLine(){
+  const selected=drill?.slot??0;
+  enterRoute(false,editor().profile().goal,savedCourse||drill?editor().settings():undefined,selected);
+}
+function finishSection(){
+  const win=course?course.result==='win':s.result==='complete';
+  drill.attempts++;
+  let title,hint;
+  if(win){
+    drill.wins++;
+    title={surf:'턴 성공',skate:'착지 성공',snow:'깃발 통과',skim:'정지 성공'}[currentSport];
+    hint=course?.beach?'목표 중앙 정확도 '+beachAccuracy(course.lastError):
+      course?.track?'분필선에서 도약까지 '+course.lastDelay.toFixed(2)+'초':
+      course?.slope?'기울기를 잡기까지 '+course.lastDelay.toFixed(2)+'초':
+      '파도 어깨까지 '+s.lastTurn.toFixed(2)+'초';
+    clubSound.cue('hang');pulse(10);
+  }else if(course){
+    [title,hint]=studioCourses[currentSport].result(course,source);
+  }else if(s.finishCause==='timeout'){
+    title='턴 제한 12초를 넘겼어요';
+    hint=['아래로 더 깊이 내려가세요.','턴 신호에 바로 위로 돌려요.','파도 어깨까지 위로 유지해요.'][s.phase];
+  }else{
+    [title,hint]=waveResult(s,source);
+  }
+  // Practice has no path into the full course's scoring or stamp logic.
+  run=false;clearInput();clubSound.stopSea();
+  for(const id of ['hud','lineStatus','finishLine','ridePhoto','switchOrder','simStart','linePhotos','alternate','postmark'])el(id).hidden=true;
+  el('panel').hidden=false;el('panel').scrollTop=0;
+  el('panel').classList.add('sectionResult');
+  el('tag').textContent=sports[currentSport].name+' · '+drill.label;
+  el('titleText').textContent=title;el('story').textContent=hint;
+  el('record').hidden=false;
+  el('record').textContent='이번 연습 '+drill.attempts+'회 중 '+drill.wins+'회 성공 · 기록 제외';
+  el('reviewOpen').hidden=!review.size;
+  el('editLine').hidden=false;el('editLine').textContent='편집으로';
+  el('longerLine').hidden=false;el('longerLine').textContent='전체 타기';
+  el('reviewRetry').textContent=el('start').textContent=drill.label.replace('연습','다시');
+  el('start').focus({preventScroll:true});
+}
 el('linePause').onclick=()=>pauseRide();
 el('finishLine').onclick=()=>{
-  el('pauseDialog').close();paused=false;editor().stop();
+  el('pauseDialog').close();paused=false;
+  if(drill)editLine();else editor().stop();
 };
-el('editLine').onclick=()=>enterRoute(false,editor().profile().goal,savedCourse?editor().settings():undefined);
-el('longerLine').onclick=()=>editor().longer();
+el('editLine').onclick=editLine;
+el('longerLine').onclick=()=>{
+  if(drill){clearSection();editor().start()}
+  else editor().longer();
+};
 let second=false,review=makeReview(rideHz);
 const viewer=createViewer();
 const rehearsal=createRehearsal();
@@ -4706,7 +4826,7 @@ el('pauseDialog').onclose=()=>{last=0;paused=false};
 el('restart').onclick=()=>{
   const warm=practice;
   el('pauseDialog').close();paused=false;
-  if(lineMode||trackMode)editor().start();
+  if(lineMode||trackMode)retryLine();
   else if(warm)el('simStart').onclick();
   else if(course)el('start').onclick();
   else startRide(s.mode);
@@ -4727,7 +4847,7 @@ function firstSnow(){return currentSport==='snow'&&!second}
 function firstSkate(){return currentSport==='skate'&&!second}
 function firstSkim(){return currentSport==='skim'&&!second}
 function waitingForRoll(){return awaitingRoll(course,second)}
-function startRide(mode){
+function startRide(mode,entry){
   if(!lineMode&&!trackMode)promos.start(currentSport,second,mode);
   review=makeReview(rideHz);course=null;
   el('reviewOpen').hidden=true;
@@ -4740,13 +4860,13 @@ function startRide(mode){
   el('ridePhoto').hidden=true;el('launchWave').hidden=true;
   el('bar').parentElement.hidden=false;
   clearInput();engine.reset();
-  s=lineMode?newLine(studio.profile()):newRide(mode);
+  s=entry?.ride??(lineMode?newLine(studio.profile()):newRide(mode));
   el('deckArea').hidden=mode!=='sim';showFeet();
   flash=0;run=true;el('panel').hidden=true;el('hud').hidden=false;
   if(lineMode)studio.hud();else updateGoal();
 }
 el('start').onclick=()=>{
-  if(lineMode||trackMode){editor().start();return}
+  if(lineMode||trackMode){retryLine();return}
   if(currentSport==='surf'){startRide(retryMode||'casual');return}
   if(!sports[currentSport])return;
   startRide('sim');course=startCourse(currentSport,second);
@@ -4767,7 +4887,8 @@ el('launchWave').onclick=()=>{
   updateGoal();
 };
 function pulse(pattern){if(clubSound.prefs.haptics&&navigator.vibrate)navigator.vibrate(pattern)}
-function enterRoute(nextOrder=false,editGoal,edits){
+function enterRoute(nextOrder=false,editGoal,edits,selected=0){
+  clearSection();
   rehearsal.close();viewer.close();review=makeReview(rideHz);
   el('linePhotos').hidden=el('reviewOpen').hidden=el('switchOrder').hidden=true;
   const route=window.location?.hash?.slice(1)||document.body?.dataset?.entry||'home';
@@ -4814,8 +4935,8 @@ function enterRoute(nextOrder=false,editGoal,edits){
     const summary=room.progress(currentSport);
     const goal=editGoal??(challenge?summary.goal:undefined);
     const restored=edits??savedCourse?.settings;
-    if(lineMode)studio.open(hash==='sets',goal,restored);
-    else editor().open(goal,restored);
+    if(lineMode)studio.open(hash==='sets',goal,restored,selected);
+    else editor().open(goal,restored,selected);
     if(savedCourse)el('waveTitle').textContent=savedCourse.name;
     el('waveTitle').title=el('waveTitle').textContent;
     return;
@@ -4911,6 +5032,7 @@ function playFrame(dt){
   const finished=engine.advanceFrame(dt,{
     ride:s,course,second,contacts:contactCount,needsContact,axes:course?[0,0]:input()
   },keyboardFeet,recordTick);
+  if(finished&&drill){finishSection();return}
   if(trackMode){
     if(finished){editor().end();return}
     wheel*=Math.exp(-dt*1.8);showFeet();editor().hud();
