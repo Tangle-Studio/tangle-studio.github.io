@@ -22,6 +22,24 @@ html, body {
   color: #fff9df;
   font: 16px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
 }
+/* Cover gaps between the water, controls and safe-area insets during a ride. */
+html:has(#hud:not([hidden])):not(:has(dialog[open])),
+html:has(#hud:not([hidden])):not(:has(dialog[open])) body,
+html:has(#hud:not([hidden])):not(:has(dialog[open])) main {
+  touch-action: none;
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+/* Keep the play surface stable while Safari expands or collapses its bars. */
+html:has(#hud:not([hidden])):not(:has(dialog[open])) body {
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+html:has(#hud:not([hidden])):not(:has(dialog[open])) main { height: 100%; }
 [hidden] { display: none !important; }
 main {
   position: relative;
@@ -415,6 +433,9 @@ main:has(:is(.firstSnow,.firstSkim).trackHud) #panel:not([hidden]) {
   .beachStudio #setOrder button {font-size:11px}
   #hud.firstSkim.trackHud #hint {font-size:12px}
 }
+.wavePrefs:has(#linkTurns:not([hidden])) #waveBest {display:none}
+#linkTurns {min-height:34px;padding:5px 10px;border:0;border-radius:18px;background:#acebd7;color:#123e42;font-size:13px;font-weight:700;white-space:nowrap}
+#hud.trackHud #goal.preparing {color:#ffdf93}
 
 </style>
     <style>
@@ -596,8 +617,8 @@ main:has(#hud:not([hidden]),#review:not([hidden])) #passLink {display:none}
 #panel.sectionResult #tag {display:inline-block;background:#073b4af0;padding:4px 10px;border-radius:14px}
 
 </style>
-  <meta name="finger-ride" content="beta.1-c2b46c1c4a93"><link rel="manifest" href="./club-74a700ed2b4b8e9b.webmanifest">
-    <link rel="icon" href="./club-35940c8ba38d8629.png"><link rel="apple-touch-icon" href="./club-35940c8ba38d8629.png"></head>
+  <meta name="finger-ride" content="beta.1-18e19c38cb19"><link rel="manifest" href="./club-ac7015cb80cf7a8d.webmanifest">
+    <link rel="icon" href="./club-f2f600bdfb6c67e2.png"><link rel="apple-touch-icon" href="./club-f2f600bdfb6c67e2.png"></head>
   <body>
     <main>
       <canvas id="sea" aria-label="주행 조작 영역"></canvas>
@@ -685,7 +706,7 @@ main:has(#hud:not([hidden]),#review:not([hidden])) #passLink {display:none}
           <div role="group" aria-label="흰물 속도" id="wavePace"><b>흰물 속도</b><button>느리게</button><button>보통</button><button>빠르게</button></div>
           <div role="group" aria-label="연속 목표" id="waveGoal"><b>연속 목표</b><button>3턴</button><button>6턴</button><button>자유</button></div>
         </div>
-        <div class="wavePrefs"><label><input type="checkbox" id="waveHints" checked> <span id="cueName">방향 안내</span></label><span id="waveBest"></span><button id="studioLocker">보관함</button></div>
+        <div class="wavePrefs"><label><input type="checkbox" id="waveHints" checked> <span id="cueName">방향 안내</span></label><span id="waveBest"></span><button id="linkTurns" hidden>앞 턴부터 잇기</button><button id="studioLocker">보관함</button></div>
         <div class="waveActions"><button id="waveDemo">시범 보기</button><button id="motionOpen">구간 시범</button><button id="sectionRide">구간 연습</button><button id="waveRide">연속 타기</button></div>
         <section id="rehearsal" hidden aria-labelledby="motionTitle">
           <div class="motionRow"><h2 id="motionTitle"></h2><button id="motionClose">편집으로</button></div>
@@ -1789,7 +1810,13 @@ if(typeof module!=='undefined')module.exports={firstDrive,waveLesson,waveResult}
 
 </script>
     <script>
-// First port assignment only. Keep the curb, jump and score on the normal clock.
+// The track preview is display-only. Takeoff still requires a fresh press at the line.
+function trackPreparation(c,source,count,back,guided){
+  if(!guided||!c.track||!c.time||c.stage!==0||back>.45)return false;
+  if((source==='touch'||source==='mac')&&count<2)return false;
+  const remaining=(c.active.signal-c.distance)/c.speed;
+  return remaining>0&&remaining<=.5;
+}
 function landingReady(feet,count){
   return count===2 && Math.abs(feet.back.y)<.32 && Math.abs(feet.front.y)<.32;
 }
@@ -1829,7 +1856,7 @@ function landingResult(c,source){
   if(c.earlyPop)return ['너무 일찍 눌렀어요','분필선까지 수평을 유지하고 신호가 뜨면 '+jump];
   return ['점프를 놓쳤어요','턱 앞에서 뒷발을 충분히 누르지 못했어요. 신호가 뜨면 '+jump];
 }
-if(typeof module!=='undefined')module.exports={landingReady,landingLesson,landingResult};
+if(typeof module!=='undefined')module.exports={trackPreparation,landingReady,landingLesson,landingResult};
 
 </script>
     <script>
@@ -2392,6 +2419,19 @@ function bindRideInput(){
     if(!paused)useMetrics(metrics);
     receiveContacts(contacts,'mac',aspect);
   };
+  // Safari can target the page when two fingers span separate controls.
+  // Claim the first finger before Safari starts panning. Preserve button taps.
+  const blockPageGesture=e=>{
+    if(!run||paused||!e.cancelable)return;
+    if(e.type==='touchstart'&&e.touches.length===1&&
+       e.target.closest?.('button,a,input,select,textarea,summary'))return;
+    e.preventDefault();
+  };
+  const captureTouch={capture:true,passive:false};
+  window.addEventListener('touchstart',blockPageGesture,captureTouch);
+  window.addEventListener('touchmove',blockPageGesture,captureTouch);
+  const gestures=['gesturestart','gesturechange','gestureend'];
+  for(const type of gestures)window.addEventListener(type,blockPageGesture,captureTouch);
   cv.onpointerdown=e=>startPointer(e,cv,'water');
   cv.onpointermove=movePointer;
   cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=endPointer;
@@ -2409,9 +2449,9 @@ function bindRideInput(){
       const delta=e.deltaY*(e.deltaMode===1?.12:.018);
       wheel=clamp(delta*wheel<0?delta:wheel+delta,-1,1);
     },{passive:false});
-    for(const type of ['gesturestart','gesturechange','gestureend']){
+    for(const type of gestures){
       surface.addEventListener(type,e=>{
-        if(!run||paused||s.mode!=='sim'||points.size||deckPointers.size)return;
+        if(navigator.maxTouchPoints>0||!run||paused||s.mode!=='sim'||points.size||deckPointers.size)return;
         e.preventDefault();source='web';
         if(type==='gesturestart'){lastScale=1;safariPinch=true}
         if(type==='gesturechange'&&e.scale>0){widen(Math.log(e.scale/lastScale)*.65);lastScale=e.scale}
@@ -3713,13 +3753,13 @@ function slopeHUD(c,sourceName){
   }
   const text=(id,v)=>{if(el(id).textContent!==v)el(id).textContent=v};
   el('hint').classList.toggle('wrongEdge',guided&&c.snowIssue==='wrong');
-  text('lineCount',drill?'구간 연습':room.counter('snow',c.cleared,c.slope.goal));
+  text('lineCount',drill?.pair?(c.cleared+1)+'/2턴 연습':drill?'구간 연습':room.counter('snow',c.cleared,c.slope.goal));
   text('setForecast',part.index+1+'번 · '+gradeNames[part.grade]+' · '+turnNames[part.length]);
   text('goal',title);text('hint',hint);
   el('bar').style.width=100*c.progress+'%';
   const seconds=(part.gate-c.distance)/c.speed;
   const edge=Math.min(100,Math.floor(100*c.edgeDistance/part.required));
-  text('readout',!c.time?(drill?'깃발까지 기울기를 유지해요.':'기울이면 출발 · 첫 턴은 아래로'):'깃발까지 약 '+seconds.toFixed(1)+'초 · 기울기 유지 '+edge+'%');
+  text('readout',!c.time?(drill?.pair&&guided?'첫 깃발을 지나면 '+slopePrompt(c.upcoming):drill?'깃발까지 기울기를 유지해요.':'기울이면 출발 · 첫 턴은 아래로'):'깃발까지 약 '+seconds.toFixed(1)+'초 · 기울기 유지 '+edge+'%');
 }
 function slopeResult(c,sourceName){
   const label={wrong:'반대쪽으로 돌았어요',lift:'손이 떨어졌어요',late:'방향 전환이 늦었어요',
@@ -3732,7 +3772,7 @@ function slopeResult(c,sourceName){
 }
 function slopeGuide(){
   el('courseGuideTitle').textContent='내 슬로프에서 턴 연결하기';
-  el('courseHelp').textContent='세 구간의 경사와 턴 길이를 골라요. 급경사일수록 속도가 빨라지고 긴 턴은 깃발이 멀어져요. 아래로 기울여 출발해 깃발까지 유지하고, 통과하는 순간 반대로 바꿔요. 두 번째 바퀴는 위로 시작해요. 두 손가락은 보드 위에서 함께 움직이고 키보드는 ↓와 ↑, 마우스는 중앙을 누른 채 위아래로 끌어요. 트랙패드는 위아래로 스크롤하세요. 막대는 깃발까지의 진행률이에요. 기울기 유지가 100%가 돼도 깃발까지 유지하세요. 통과 수가 같으면 각 구간에서 올바른 기울기를 잡기까지 걸린 평균 시간이 짧을수록 좋은 기록이에요.';
+  el('courseHelp').textContent='세 구간의 경사와 턴 길이를 골라요. 2번이나 3번을 고르고 잇기를 누르면 앞 턴부터 두 깃발만 연습해요. 급경사일수록 속도가 빨라지고 긴 턴은 깃발이 멀어져요. 아래로 기울여 출발해 깃발까지 유지하고, 통과하는 순간 반대로 바꿔요. 두 번째 바퀴는 위로 시작해요. 두 손가락은 보드 위에서 함께 움직이고 키보드는 ↓와 ↑, 마우스는 중앙을 누른 채 위아래로 끌어요. 트랙패드는 위아래로 스크롤하세요. 막대는 깃발까지의 진행률이에요. 기울기 유지가 100%가 돼도 깃발까지 유지하세요. 통과 수가 같으면 각 구간에서 올바른 기울기를 잡기까지 걸린 평균 시간이 짧을수록 좋은 기록이에요.';
   el('courseGuide').showModal();
 }
 
@@ -4088,6 +4128,8 @@ function createTrackStudio(kind){
     el('waveDemo').textContent='전체 시범';
     el('waveIntro').textContent=config.intro[goals.indexOf(design.goal)];
     highlight(slot);
+    el('linkTurns').hidden=!(snow&&slot>0);
+    el('linkTurns').textContent=slot+'→'+(slot+1)+'번 잇기';
     el('motionOpen').textContent=(slot+1)+'번 시범';
     el('sectionRide').textContent=(slot+1)+'번 연습';
     s=newRide('sim');course=begin(design,slot);
@@ -4187,6 +4229,12 @@ function createTrackStudio(kind){
     if(c.stage===0&&c.cleared&&source==='mouse'&&el('waveHints').checked&&s.feet.back.y<=.45){
       hint='신호에 다시 중앙을 잡고 아래로 끌어요.';
     }
+    const preparing=trackPreparation(c,sourceName,contactCount,s.feet.back.y,el('waveHints').checked);
+    el('goal').classList.toggle('preparing',preparing);
+    if(preparing){
+      title='곧 분필선 · 수평 유지';
+      hint='‘지금’이 뜰 때까지 기다려요.';
+    }
     if(c.cleared!==previous){previous=c.cleared;clubSound.cue('hang');pulse(10)}
     const remain=Math.max(0,(part.signal-c.distance)/c.speed);
     const progress=c.stage===2?.62+.38*c.air/flightTime:.62*(1-remain*c.speed/part.approach);
@@ -4195,7 +4243,7 @@ function createTrackStudio(kind){
     text('setForecast',part.index+1+'번 '+names[part.obstacle]+(drill?'':c.upcoming?' · 다음 '+names[c.upcoming.obstacle]:' · 마지막'));
     text('goal',title);text('hint',hint);
     el('bar').style.width=100*clamp(progress,0,1)+'%';
-    const status=!c.time?'출발 대기':c.stage===0?'분필선까지 '+remain.toFixed(1)+'초':
+    const status=!c.time?'출발 대기':c.stage===0?'분필선까지 '+Math.max(.1,remain).toFixed(1)+'초':
       c.stage===1?'점프 신호':'착지까지 '+(flightTime-c.air).toFixed(1)+'초';
     text('readout',status+(c.cleared?' · 직전 반응 '+c.lastDelay.toFixed(2)+'초':''));
   }
@@ -4228,10 +4276,10 @@ function createTrackStudio(kind){
   function help(){
     if(config.guide)return config.guide();
     el('courseGuideTitle').textContent='항구 트랙 이어 타기';
-    el('courseHelp').textContent='세 구간의 장애물과 접근 거리를 골라요. 노란 분필선에서 뒷발을 아래로 튕기고, 뜨면 곧바로 수평을 잡아요. 높은 턱은 특히 빨리 뛰어야 해요. 터치는 보드 가운데 선에 두 손가락을 놓고 왼쪽 뒷발만 아래로 밀었다가 되돌려요. 키보드는 →로 출발해 ↓를 눌렀다 떼세요. 마우스는 매번 중앙을 누른 채 아래로 끌고 놓아요. 트랙패드는 스크롤로 출발하고 아래로 스크롤한 뒤 수평을 누르세요. 같은 조건에서는 착지 수가 많고 분필선부터 점프까지 평균 시간이 짧을수록 좋은 기록이에요.';
+    el('courseHelp').textContent='세 구간의 장애물과 접근 거리를 골라요. 동작 안내를 켜면 분필선 직전에 ‘수평 유지’가 떠요. 노란 분필선에서 ‘지금’ 신호에 맞춰 뒷발을 아래로 튕겨요. 보드가 뜨면 곧바로 수평을 잡아요. 터치는 보드 가운데 선에 두 손가락을 놓고 왼쪽 뒷발만 아래로 밀었다가 되돌려요. 키보드는 →로 출발해 ↓를 눌렀다 떼세요. 마우스는 매번 중앙을 누른 채 아래로 끌고 놓아요. 트랙패드는 스크롤로 출발하고 아래로 스크롤한 뒤 수평을 누르세요. 같은 조건에서는 착지 수가 많고 분필선부터 점프까지 평균 시간이 짧을수록 좋은 기록이에요.';
     el('courseGuide').showModal();
   }
-  function leave(){demo=false;el('hint').classList.remove('wrongEdge');el('hud').classList.remove('trackHud');el('studio').classList.remove('watching',config.css)}
+  function leave(){el('goal').classList.remove('preparing');el('linkTurns').hidden=true;demo=false;el('hint').classList.remove('wrongEdge');el('hud').classList.remove('trackHud');el('studio').classList.remove('watching',config.css)}
   function longer(){design=build(design.sections,design.goal===3?6:0);saveDesign();start()}
   function stop(){course.result='stop';end()}
   function swap(){window.location.hash=config.swap[1]}
@@ -4535,15 +4583,19 @@ function sectionEntry(design,begin,slot){
   }
   return null;
 }
-function playableSection(design,begin,slot){
-  const entry=sectionEntry(design,begin,slot);
+function playableSection(design,begin,slot,pair=false){
+  if(pair&&(begin!==startSlope||![1,2].includes(slot)))return null;
+  const entry=sectionEntry(design,begin,pair?slot-1:slot);
   if(!entry)return null;
   const {ride,c}=entry;
   if(c){
     // Keep the incoming board motion and geometry. Reset the input and local
     // clock for the normal launch interlock. A null successor ends on success.
     ride.feet=neutralFeet();
-    c.upcoming=null;c.time=0;c.cleared=0;c.previousInput=0;
+    // Gate indexes are absolute. Cap only this run, even on an endless slope.
+    if(pair)c.slope=Object.freeze({...c.slope,goal:slot+1});
+    else c.upcoming=null;
+    c.time=0;c.cleared=0;c.previousInput=0;
     if(c.slope){c.entry=0;c.snowIssue=''}
     if(c.beach)c.totalError=c.lastError=0;
     else c.totalDelay=c.lastDelay=0;
@@ -4707,13 +4759,14 @@ el('waveHints').onchange=()=>editor().saveDesign();
 el('waveDemo').onclick=()=>editor().toggleDemo();
 el('waveRide').onclick=()=>editor().start();
 el('sectionRide').onclick=()=>startSection();
-function startSection(){
+el('linkTurns').onclick=()=>startSection(true);
+function startSection(pair=false){
   const slot=editor().slot(),profile=editor().profile();
-  const entry=playableSection(profile,trackMode?studioCourses[currentSport].begin:null,slot);
+  const entry=playableSection(profile,trackMode?studioCourses[currentSport].begin:null,slot,pair);
   if(!entry){el('waveIntro').textContent='이 구간을 준비하지 못했어요.';return}
   if(!drill){
-    const label=trackMode||profile.waves?(slot+1)+'번 연습':'한 턴 연습';
-    drill={label,slot,wins:0,attempts:0};
+    const label=pair?slot+'→'+(slot+1)+'번 연습':trackMode||profile.waves?(slot+1)+'번 연습':'한 턴 연습';
+    drill={label,slot,pair,wins:0,attempts:0};
   }
   el('restart').textContent='이 구간 다시';
   el('finishLine').textContent='연습 마치기';
@@ -4726,7 +4779,7 @@ function clearSection(){
   el('finishLine').textContent='주행 마치기';
 }
 function retryLine(){
-  if(drill)startSection();
+  if(drill)startSection(drill.pair);
   else editor().start();
 }
 function editLine(){
@@ -4739,14 +4792,16 @@ function finishSection(){
   let title,hint;
   if(win){
     drill.wins++;
-    title={surf:'턴 성공',skate:'착지 성공',snow:'깃발 통과',skim:'정지 성공'}[currentSport];
-    hint=course?.beach?'목표 중앙 정확도 '+beachAccuracy(course.lastError):
+    title=drill.pair?'두 턴 연결 성공':{surf:'턴 성공',skate:'착지 성공',snow:'깃발 통과',skim:'정지 성공'}[currentSport];
+    hint=drill.pair?'두 번째 턴에서 기울기를 잡기까지 '+course.lastDelay.toFixed(2)+'초':
+      course?.beach?'목표 중앙 정확도 '+beachAccuracy(course.lastError):
       course?.track?'분필선에서 도약까지 '+course.lastDelay.toFixed(2)+'초':
       course?.slope?'기울기를 잡기까지 '+course.lastDelay.toFixed(2)+'초':
       '파도 어깨까지 '+s.lastTurn.toFixed(2)+'초';
     clubSound.cue('hang');pulse(10);
   }else if(course){
     [title,hint]=studioCourses[currentSport].result(course,source);
+    if(drill.pair)hint=(course.active.index+1)+'번 깃발 · '+hint;
   }else if(s.finishCause==='timeout'){
     title='턴 제한 12초를 넘겼어요';
     hint=['아래로 더 깊이 내려가세요.','턴 신호에 바로 위로 돌려요.','파도 어깨까지 위로 유지해요.'][s.phase];
