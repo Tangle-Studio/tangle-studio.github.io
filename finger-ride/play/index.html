@@ -22,6 +22,18 @@ html, body {
   color: #fff9df;
   font: 16px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
 }
+/* Keep the home viewport still while short screens scroll inside the lobby. */
+html:has(#lobby:not([hidden])):not(:has(dialog[open])) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+}
+html:has(#lobby:not([hidden])):not(:has(dialog[open])) body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+#lobby { touch-action: pan-y; overscroll-behavior: none; }
 /* Cover gaps between the water, controls and safe-area insets during a ride. */
 html:has(#hud:not([hidden])):not(:has(dialog[open])),
 html:has(#hud:not([hidden])):not(:has(dialog[open])) body,
@@ -617,7 +629,7 @@ main:has(#hud:not([hidden]),#review:not([hidden])) #passLink {display:none}
 #panel.sectionResult #tag {display:inline-block;background:#073b4af0;padding:4px 10px;border-radius:14px}
 
 </style>
-  <meta name="finger-ride" content="beta.1-18e19c38cb19"><link rel="manifest" href="./club-5a5fa9da9a0e044b.webmanifest">
+  <meta name="finger-ride" content="1.0-ac274a37de93"><link rel="manifest" href="./club-5a5fa9da9a0e044b.webmanifest">
     <link rel="icon" href="./club-c18837fdad66996c.png"><link rel="apple-touch-icon" href="./club-c18837fdad66996c.png"></head>
   <body>
     <main>
@@ -2422,7 +2434,15 @@ function bindRideInput(){
   // Safari can target the page when two fingers span separate controls.
   // Claim the first finger before Safari starts panning. Preserve button taps.
   const blockPageGesture=e=>{
-    if(!run||paused||!e.cancelable)return;
+    if(!e.cancelable)return;
+    if(!el('lobby').hidden && !document.querySelector('dialog[open]')){
+      // Leave taps and single-finger list scrolling to the browser.
+      if(e.touches?.length===1 &&
+         (e.type==='touchstart'||e.target.closest?.('#lobby')))return;
+      e.preventDefault();
+      return;
+    }
+    if(!run||paused)return;
     if(e.type==='touchstart'&&e.touches.length===1&&
        e.target.closest?.('button,a,input,select,textarea,summary'))return;
     e.preventDefault();
