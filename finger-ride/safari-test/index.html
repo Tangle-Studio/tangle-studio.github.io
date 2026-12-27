@@ -23,11 +23,23 @@ html, body {
   font: 16px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
 }
 /* Cover gaps between the water, controls and safe-area insets during a ride. */
-html:has(#hud:not([hidden])):not(:has(dialog[open])) {
+html:has(#hud:not([hidden])):not(:has(dialog[open])),
+html:has(#hud:not([hidden])):not(:has(dialog[open])) body,
+html:has(#hud:not([hidden])):not(:has(dialog[open])) main {
   touch-action: none;
   overscroll-behavior: none;
   overflow: hidden;
 }
+/* Keep the play surface stable while Safari expands or collapses its bars. */
+html:has(#hud:not([hidden])):not(:has(dialog[open])) body {
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+html:has(#hud:not([hidden])):not(:has(dialog[open])) main { height: 100%; }
 [hidden] { display: none !important; }
 main {
   position: relative;
@@ -2407,10 +2419,11 @@ function bindRideInput(){
     receiveContacts(contacts,'mac',aspect);
   };
   // Safari can target the page when two fingers span separate controls.
-  // Keep single taps and let Pointer Events drive the two feet.
+  // Claim the first finger before Safari starts panning. Preserve button taps.
   const blockPageGesture=e=>{
     if(!run||paused||!e.cancelable)return;
-    if(e.type==='touchstart'&&e.touches.length<2)return;
+    if(e.type==='touchstart'&&e.touches.length===1&&
+       e.target.closest?.('button,a,input,select,textarea,summary'))return;
     e.preventDefault();
   };
   const captureTouch={capture:true,passive:false};
