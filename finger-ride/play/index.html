@@ -22,18 +22,18 @@ html, body {
   color: #fff9df;
   font: 16px "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
 }
-/* Keep the home viewport still while short screens scroll inside the lobby. */
-html:has(#lobby:not([hidden])):not(:has(dialog[open])) {
+/* Keep the lobby and sport homes fixed while their menus scroll vertically. */
+html:has(:is(#lobby, #panel):not([hidden])):not(:has(dialog[open])) {
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: pan-y;
 }
-html:has(#lobby:not([hidden])):not(:has(dialog[open])) body {
+html:has(:is(#lobby, #panel):not([hidden])):not(:has(dialog[open])) body {
   position: fixed;
   inset: 0;
   overflow: hidden;
 }
-#lobby { touch-action: pan-y; overscroll-behavior: none; }
+#lobby, #panel { touch-action: pan-y; overscroll-behavior: none; }
 /* Cover gaps between the water, controls and safe-area insets during a ride. */
 html:has(#hud:not([hidden])):not(:has(dialog[open])),
 html:has(#hud:not([hidden])):not(:has(dialog[open])) body,
@@ -77,7 +77,19 @@ button, #homeLink {
   font-family: inherit; font-weight: 700; font-size: 16px; line-height: 1.25;
   text-decoration: none; cursor: pointer; pointer-events: auto;
 }
-nav button, #homeLink { background: #fff4dcdf; border: 1px solid #32595566; }
+/* Use the same label alignment for native buttons and the home link. */
+nav button, #homeLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-block: 6px;
+  white-space: nowrap;
+  appearance: none;
+  background: #fff4dcdf;
+  border: 1px solid #32595566;
+}
 :where(button,a,input,summary):focus-visible { outline: 3px solid #ffab69; outline-offset: 2px; }
 #lobby, .panel, .hud {
   grid-area: 2 / 1; align-self: end; min-height: 0; max-height: 100%; overflow: auto;
@@ -177,7 +189,8 @@ dialog button { background: var(--ink); color: white; }
 #soundDialog input[type="range"] { flex: 1; accent-color: #296664; }
 #launchWave.ready { background: #ffb371; }
 @media (max-width: 370px) {
-  nav { gap: 3px; }
+  header strong { font-size: 16px; text-wrap: balance; }
+  nav { gap: 4px; }
   nav :is(button,#homeLink) { padding-inline: 7px; }
 }
 
@@ -629,7 +642,7 @@ main:has(#hud:not([hidden]),#review:not([hidden])) #passLink {display:none}
 #panel.sectionResult #tag {display:inline-block;background:#073b4af0;padding:4px 10px;border-radius:14px}
 
 </style>
-  <meta name="finger-ride" content="1.0-ac274a37de93"><link rel="manifest" href="./club-5a5fa9da9a0e044b.webmanifest">
+  <meta name="finger-ride" content="1.0-7b178d277882"><link rel="manifest" href="./club-5a5fa9da9a0e044b.webmanifest">
     <link rel="icon" href="./club-c18837fdad66996c.png"><link rel="apple-touch-icon" href="./club-c18837fdad66996c.png"></head>
   <body>
     <main>
@@ -2435,10 +2448,10 @@ function bindRideInput(){
   // Claim the first finger before Safari starts panning. Preserve button taps.
   const blockPageGesture=e=>{
     if(!e.cancelable)return;
-    if(!el('lobby').hidden && !document.querySelector('dialog[open]')){
+    if((!el('lobby').hidden || !el('panel').hidden) && !document.querySelector('dialog[open]')){
       // Leave taps and single-finger list scrolling to the browser.
       if(e.touches?.length===1 &&
-         (e.type==='touchstart'||e.target.closest?.('#lobby')))return;
+         (e.type==='touchstart'||e.target.closest?.('#lobby, #panel')))return;
       e.preventDefault();
       return;
     }
