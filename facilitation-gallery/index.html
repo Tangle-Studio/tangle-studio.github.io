@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facilitation Gallery | TANGLE STUDIO</title>
+  <meta name="description" content="같은 문제 카드를 화투판·문제 나무·별자리·사분면·책장 5가지 렌즈로 돌려보며 ERP 표준 절차와 대화형 AI 가이드로 합의안을 도출하는 온라인 퍼실리테이션 스튜디오." />
+  <meta property="og:title" content="Facilitation Gallery | TANGLE STUDIO" />
+  <meta property="og:description" content="같은 문제 카드를 5가지 사고의 틀로 전환하고, 대화형 AI 코파일럿과 함께 15% 실행 합의안을 도출하는 멀티 렌즈 퍼실리테이션 스튜디오." />
+  <meta property="og:image" content="https://tangle-studio.github.io/facilitation-gallery/assets/feature-graphic.png" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./assets/navigation.css" />
+  <style>
+    :root {
+      --bg: #05060f;
+      --card: #0d1020;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #fde68a;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(circle at 20% 0%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 0%, rgba(99, 102, 241, 0.14) 0%, transparent 48%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 72px; }
+    .top-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero {
+      display: grid; grid-template-columns: 128px 1fr; gap: 24px; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 28px; margin-bottom: 28px;
+    }
+    .hero-icon {
+      width: 128px; height: 128px; border-radius: 28px; object-fit: cover;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--emerald);
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    h1 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--gold); }
+    .lead { color: #cbd5e1; font-size: 15px; margin-bottom: 14px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text);
+    }
+    .pill--free { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .banner {
+      width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border);
+      display: block; margin-bottom: 28px;
+    }
+    section { margin-bottom: 36px; }
+    h2 { font-size: 20px; margin-bottom: 14px; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    .card h3 { font-size: 14.5px; color: var(--cyan); margin-bottom: 6px; letter-spacing: 0.01em; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .card p + p { margin-top: 8px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
+      border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--border); color: var(--text); background: rgba(255, 255, 255, 0.05);
+    }
+    .btn--primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0d17; border-color: transparent;
+    }
+    .store-links {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px;
+    }
+    .store-upcoming {
+      display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center;
+      gap: 2px 8px; min-height: 44px; padding: 8px 13px;
+      border: 1px solid var(--border); border-radius: 10px; color: var(--muted); font-size: 12px;
+    }
+    .store-upcoming strong { color: var(--text); font-size: 13.5px; }
+    .btn:hover { opacity: 0.92; }
+    .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 24px; margin-top: 40px;
+      font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      h1 { font-size: 26px; }
+      .pills, .store-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header__inner">
+      <a class="fg-header__studio" href="../"><span aria-hidden="true">←</span> TANGLE STUDIO</a>
+      <nav class="fg-nav" aria-label="Facilitation Gallery 메뉴">
+        <a href="./" aria-current="page">서비스 소개</a>
+        <a href="./play/">플레이 가이드</a>
+        <a href="./support/">고객지원</a>
+        <a href="./privacy/">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <img class="hero-icon" src="./assets/icon.png" width="128" height="128" alt="Facilitation Gallery 공식 아이콘" />
+      <div>
+        <div class="kicker">TANGLE STUDIO · v0.2.0</div>
+        <h1>Facilitation Gallery</h1>
+        <p class="lead">
+          같은 문제 카드를 5가지 시각 렌즈(화투판·문제 나무·별자리·사분면·책장)로 돌려보며, ERP 표준 절차와 대화형 AI 가이드로 15% 실행 합의안을 도출하는 온라인 퍼실리테이션 스튜디오.<br />
+          <span lang="en">Reframe community and team challenges across five visual lenses with guided ERP-style facilitation playbooks and a conversational AI co-pilot.</span>
+        </p>
+        <div class="pills">
+          <span class="pill pill--free">Free to Use (Web)</span>
+          <span class="pill">5 Multi-Lens Galleries</span>
+          <span class="pill">Conversational AI Co-Pilot</span>
+          <span class="pill">Local-First · JSON &amp; Markdown</span>
+        </div>
+        <div class="store-links" aria-label="출시 및 로드맵 상태">
+          <a class="btn btn--primary" href="./play/">사용 가이드 보기</a>
+          <p class="store-upcoming">
+            <strong lang="en">Web Studio</strong>
+            <span>오픈 베타 준비 중</span>
+          </p>
+          <p class="store-upcoming">
+            <strong lang="en">MCP &amp; QR Sync</strong>
+            <span>V2 실시간 협업 예정</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <img class="banner" src="./assets/feature-graphic.png" width="1024" height="500" alt="Facilitation Gallery 5종 멀티 렌즈 공식 배너" />
+
+    <section aria-labelledby="whats-new">
+      <h2 id="whats-new">v0.2.0 새 소식 / What’s New</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>대화형 AI 보드 제어 &amp; 일괄 주입 / Conversational Co-Pilot</h3>
+          <p>채팅 한 줄로 원인 카드를 파고 뷰를 전환하며 1클릭 되돌리기(Undo)를 지원합니다. 회의록·민원 텍스트나 에이전트 JSON 배열을 붙여넣어 수십 장의 카드를 한 번에 보드에 올릴 수 있습니다.</p>
+          <p lang="en">Control the board via natural language with one-click Undo, or bulk-ingest meeting notes and agent-generated JSON card decks in seconds.</p>
+        </div>
+        <div class="card">
+          <h3>주제별 ERP 플레이북 &amp; 문제·해결 나무 / Guided Playbooks</h3>
+          <p>도시재생형·조직협업형 등 주제에 맞는 5단계 베스트 프랙티스 절차와 소프트 게이트가 자동 세팅되며, 문제 나무(진단)와 해결 나무(처방)를 클릭 한 번으로 전환합니다.</p>
+          <p lang="en">Switch topics to auto-load best-practice 5-step playbooks with soft gates, plus a one-click Problem Tree to Solution Tree toggle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Core Features / 주요 특징</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. 화투판 카드 테이블 (KJ &amp; 족보)</h3>
+          <p>에메랄드 펠트 매트 위에서 유사한 이슈 패를 KJ 짝 맞추기로 묶고, [문제] + [자원] + [액션] 3장을 조합해 창의적인 해결 족보를 완성합니다.</p>
+        </div>
+        <div class="card">
+          <h3>2. 문제 나무 ↔ 해결 나무 (5 Whys)</h3>
+          <p>지표면 경계선을 기준으로 지상(현상·핵심 문제)과 지하(근본 원인)를 분리하고, <code>+ 왜?</code> 버튼으로 5 Whys 뿌리를 즉시 뻗어냅니다.</p>
+        </div>
+        <div class="card">
+          <h3>3. 별자리 네트워크 (시스템 사고)</h3>
+          <p>딥 나이트 성도 위에서 카드 사이를 선으로 이어 숨겨진 인과관계와 부서·이슈 간 병목 허브를 한눈에 발견합니다.</p>
+        </div>
+        <div class="card">
+          <h3>4. 임팩트 × 실행력 사분면 (15% 솔루션)</h3>
+          <p>영향력과 실행 난이도를 실시간 조정해 추가 예산이나 결재 없이 내일 당장 시작할 수 있는 15% Quick Win을 선별합니다.</p>
+        </div>
+        <div class="card">
+          <h3>5. 이해관계자 책장 (사각지대 감지)</h3>
+          <p>주민·상인·청년·행정·어르신 등 이해관계자 선반에 카드를 꽂아 텅 빈 선반(논의에서 소외된 사각지대)을 자동으로 경고합니다.</p>
+        </div>
+        <div class="card">
+          <h3>6. 관점 갤러리 &amp; Markdown 합의 보고서</h3>
+          <p>햄버거 메뉴의 관점 갤러리 전시 모드로 5종 프레임을 1클릭 감상·발표하고, 워크숍 종료 즉시 합의 보고서(.md)와 JSON 백업을 내려받습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Legal &amp; Support / 법적 고지 및 지원</h2>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="./privacy/">개인정보처리방침 / Privacy Policy</a>
+        <a class="btn" href="./support/">고객지원 &amp; FAQ / Support</a>
+        <a class="btn" href="mailto:redsunjin@gmail.com">Contact: redsunjin@gmail.com</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 TANGLE STUDIO · Facilitation Gallery (<code>studio.tangle.facilitationgallery</code>)</span>
+      <div class="top-nav">
+        <a href="./privacy/">Privacy Policy</a>
+        <a href="./support/">Support</a>
+        <a href="../">TANGLE STUDIO</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" rx="20" fill="#092c20"/>
+  <rect x="44" y="38" width="872" height="194" rx="18" fill="#061e16" stroke="#fbbf24" stroke-opacity=".5"/>
+  <text x="72" y="76" fill="#fde68a" font-family="sans-serif" font-size="18" font-weight="700">03 해결 족보 조합판 (문제 + 자원 + 액션 = 실행 족보)</text>
+  <rect x="72" y="100" width="246" height="106" rx="12" fill="#fffdf8" stroke="#d93829" stroke-width="3"/>
+  <text x="92" y="136" fill="#d93829" font-family="sans-serif" font-size="12" font-weight="800">문제 패</text>
+  <text x="92" y="166" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">야간 보행 불안</text>
+  <text x="336" y="160" fill="#fbbf24" font-family="sans-serif" font-size="28" font-weight="800">+</text>
+  <rect x="372" y="100" width="246" height="106" rx="12" fill="#fffdf8" stroke="#1b6ca8" stroke-width="3"/>
+  <text x="392" y="136" fill="#1b6ca8" font-family="sans-serif" font-size="12" font-weight="800">자원 패</text>
+  <text x="392" y="166" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">은퇴자 기술 인력</text>
+  <text x="636" y="160" fill="#fbbf24" font-family="sans-serif" font-size="28" font-weight="800">+</text>
+  <rect x="672" y="100" width="218" height="106" rx="12" fill="#fffdf8" stroke="#1e7f5c" stroke-width="3"/>
+  <text x="692" y="136" fill="#1e7f5c" font-family="sans-serif" font-size="12" font-weight="800">액션 패</text>
+  <text x="692" y="166" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">태양광 스토리 벽등</text>
+  <!-- Completed Jokbo -->
+  <rect x="44" y="262" width="872" height="296" rx="18" fill="#0d1326" stroke="#34d399" stroke-opacity=".5"/>
+  <text x="74" y="304" fill="#34d399" font-family="sans-serif" font-size="18" font-weight="800">완성된 족보 &amp; 15% 합의 보고서 (Markdown 자동 발행)</text>
+  <rect x="74" y="328" width="812" height="96" rx="12" fill="#112b22" stroke="#fbbf24" stroke-opacity=".4"/>
+  <text x="98" y="364" fill="#fde68a" font-family="sans-serif" font-size="16" font-weight="800">별빛 스토리 골목 (광땡 족보) · 공감 7표</text>
+  <text x="98" y="396" fill="#e2f1ea" font-family="sans-serif" font-size="14">15% 첫 실행: 이번 주 토요일 어두운 골목 3곳에 1만원대 태양광 센서등 5개 시범 부착</text>
+  <rect x="74" y="446" width="260" height="52" rx="12" fill="#10b981"/>
+  <text x="116" y="478" fill="#052e16" font-family="sans-serif" font-size="15" font-weight="800">Markdown 보고서 저장</text>
+  <rect x="352" y="446" width="240" height="52" rx="12" fill="#1e293b" stroke="#64748b"/>
+  <text x="394" y="478" fill="#f8fafc" font-family="sans-serif" font-size="15" font-weight="700">JSON 워크숍 아카이브</text>
+</svg>

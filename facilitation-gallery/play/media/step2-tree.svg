@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" rx="20" fill="#0d1414"/>
+  <!-- Above Ground -->
+  <rect x="44" y="36" width="872" height="270" rx="18" fill="#16231d" stroke="#22c55e" stroke-opacity=".35"/>
+  <text x="72" y="74" fill="#86efac" font-family="sans-serif" font-size="18" font-weight="700">지상 · 수관(현상) &amp; 줄기(핵심 문제)</text>
+  <rect x="74" y="96" width="386" height="72" rx="14" fill="#fffdf8" stroke="#d93829" stroke-width="2.5"/>
+  <text x="96" y="138" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">야간 보행 불안 &amp; 저녁 유동인구 급감</text>
+  <rect x="500" y="96" width="386" height="72" rx="14" fill="#fffdf8" stroke="#d93829" stroke-width="2.5"/>
+  <text x="522" y="138" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">낮 시간대 골목 주차난 · 상인-주민 갈등</text>
+  <path d="M480 218 C480 186, 280 186, 260 168 M480 218 C480 186, 680 186, 700 168" stroke="#86efac" stroke-width="2.5" opacity=".55"/>
+  <rect x="270" y="214" width="420" height="74" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="258" fill="#78350f" font-family="sans-serif" font-size="17" font-weight="800">줄기: 쇠퇴하는 노후 골목 공동체 활력 저하</text>
+  <!-- Ground Line -->
+  <line x1="44" y1="330" x2="916" y2="330" stroke="#d97706" stroke-width="2" stroke-dasharray="10 7"/>
+  <rect x="404" y="315" width="152" height="28" rx="99" fill="#2a1c12" stroke="#d97706"/>
+  <text x="430" y="334" fill="#fde68a" font-family="sans-serif" font-size="12" font-weight="700">지표면 · SURFACE</text>
+  <!-- Below Ground -->
+  <rect x="44" y="352" width="872" height="212" rx="18" fill="#1f1711" stroke="#9a5b13" stroke-opacity=".5"/>
+  <text x="72" y="390" fill="#fcd34d" font-family="sans-serif" font-size="17" font-weight="700">지하 · 땅속 뿌리 (근본 원인 · 5 Whys)</text>
+  <rect x="74" y="412" width="386" height="84" rx="12" fill="#fdf9f2" stroke="#9a5b13" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="96" y="446" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">장기 방치된 빈집과 관리 주체 부재</text>
+  <rect x="96" y="460" width="84" height="24" rx="6" fill="#9a5b13"/>
+  <text x="114" y="477" fill="#fff" font-family="sans-serif" font-size="12" font-weight="700">+ 왜? 파기</text>
+  <rect x="500" y="412" width="386" height="84" rx="12" fill="#fdf9f2" stroke="#9a5b13" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="522" y="446" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">이해관계자 간 정기 소통 채널 없음</text>
+  <rect x="522" y="460" width="84" height="24" rx="6" fill="#9a5b13"/>
+  <text x="540" y="477" fill="#fff" font-family="sans-serif" font-size="12" font-weight="700">+ 왜? 파기</text>
+  <text x="74" y="542" fill="#cbd5e1" font-family="sans-serif" font-size="13">문제 나무(진단) ↔ 해결 나무(처방) 1클릭 전환 · 자원/액션은 하단 거름 트레이에 분리</text>
+</svg>

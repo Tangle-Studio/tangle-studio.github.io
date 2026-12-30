@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" rx="20" fill="#070c22"/>
+  <!-- Star Network Left -->
+  <rect x="40" y="44" width="430" height="512" rx="18" fill="#0c1333" stroke="#6366f1" stroke-opacity=".45"/>
+  <text x="66" y="84" fill="#a5b4fc" font-family="sans-serif" font-size="18" font-weight="800">별자리 네트워크</text>
+  <line x1="140" y1="210" x2="290" y2="160" stroke="#fbbf24" stroke-width="2.5"/>
+  <line x1="290" y1="160" x2="380" y2="300" stroke="#818cf8" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="140" y1="210" x2="230" y2="390" stroke="#fbbf24" stroke-width="2.5"/>
+  <line x1="230" y1="390" x2="380" y2="300" stroke="#818cf8" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="140" cy="210" r="18" fill="#d93829" stroke="#fff" stroke-width="2"/>
+  <circle cx="290" cy="160" r="20" fill="#1b6ca8" stroke="#fde68a" stroke-width="3"/>
+  <circle cx="380" cy="300" r="18" fill="#1e7f5c" stroke="#fff" stroke-width="2"/>
+  <circle cx="230" cy="390" r="18" fill="#9a5b13" stroke="#fff" stroke-width="2"/>
+  <text x="66" y="514" fill="#94a3b8" font-family="sans-serif" font-size="13">드래그 배치 · 두 별 클릭으로 인과 연결선 잇기</text>
+  <!-- Bookshelf Right -->
+  <rect x="490" y="44" width="430" height="512" rx="18" fill="#231710" stroke="#b45309" stroke-opacity=".5"/>
+  <text x="516" y="84" fill="#fde68a" font-family="sans-serif" font-size="18" font-weight="800">이해관계자 책장</text>
+  <rect x="516" y="114" width="378" height="120" rx="12" fill="#322117"/>
+  <text x="536" y="146" fill="#f5ebe0" font-family="sans-serif" font-size="14" font-weight="700">지역 주민 (4권)</text>
+  <rect x="536" y="162" width="160" height="54" rx="8" fill="#fffdf8"/>
+  <rect x="708" y="162" width="160" height="54" rx="8" fill="#fffdf8"/>
+  <rect x="516" y="256" width="378" height="120" rx="12" fill="#322117"/>
+  <text x="536" y="288" fill="#f5ebe0" font-family="sans-serif" font-size="14" font-weight="700">골목 상인회 (3권)</text>
+  <rect x="536" y="304" width="160" height="54" rx="8" fill="#fffdf8"/>
+  <rect x="516" y="398" width="378" height="114" rx="12" fill="#381418" stroke="#ef4444" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="536" y="442" fill="#fca5a5" font-family="sans-serif" font-size="15" font-weight="800">어르신 · 아동 (0권 — 사각지대!)</text>
+  <text x="536" y="476" fill="#fecaca" font-family="sans-serif" font-size="13">빠진 이해관계자를 즉시 경고하고 카드 추가 유도</text>
+</svg>

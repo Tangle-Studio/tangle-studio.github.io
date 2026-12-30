@@ -1,0 +1,82 @@
+/* Shared header for the Facilitation Gallery product pages. */
+.fg-header {
+  max-width: 940px;
+  margin: 0 auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+  font: 600 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.fg-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  min-height: 72px;
+  border-bottom: 1px solid #ffffff21;
+}
+
+.fg-header__studio,
+.fg-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #bac7d9;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.fg-header__studio {
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.fg-nav {
+  display: flex;
+  gap: clamp(4px, 1.3vw, 18px);
+}
+
+.fg-nav a {
+  justify-content: center;
+  padding-inline: 8px;
+  border-bottom: 2px solid transparent;
+}
+
+.fg-header__studio:hover,
+.fg-nav a:hover,
+.fg-nav [aria-current="page"] {
+  color: #fde68a;
+}
+
+.fg-nav [aria-current="page"] {
+  border-bottom-color: #fde68a;
+}
+
+.fg-header a:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .fg-header__inner {
+    display: block;
+    padding-top: 4px;
+  }
+
+  .fg-nav {
+    justify-content: space-between;
+  }
+
+  .fg-nav a {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .fg-nav {
+    flex-wrap: wrap;
+    gap: 0 4px;
+  }
+}

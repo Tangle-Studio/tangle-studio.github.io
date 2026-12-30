@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1b1410"/><stop offset="1" stop-color="#0a0c16"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" rx="20" fill="url(#bg1)"/>
+  <rect x="48" y="46" width="864" height="58" rx="14" fill="#2c1d13" stroke="#d9a972" stroke-opacity=".35"/>
+  <text x="80" y="82" fill="#fde68a" font-family="sans-serif" font-size="20" font-weight="700">01 사각지대 발산 · 이해관계자 책장 &amp; 일괄 주입</text>
+  <!-- Shelf 1 -->
+  <rect x="48" y="130" width="864" height="175" rx="16" fill="#251a13" stroke="#9a6539" stroke-opacity=".45"/>
+  <text x="74" y="164" fill="#f5ebe0" font-family="sans-serif" font-size="17" font-weight="700">지역 주민 · 골목 상인회 · 청년 (12권)</text>
+  <rect x="74" y="182" width="246" height="96" rx="10" fill="#fffdf8" stroke="#d93829" stroke-width="2.5"/>
+  <rect x="74" y="182" width="24" height="96" rx="4" fill="#d93829"/>
+  <text x="112" y="218" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">노후 골목길 야간 보행 불안</text>
+  <text x="112" y="246" fill="#475569" font-family="sans-serif" font-size="12">문제 패 · 안전 · 야간</text>
+  <rect x="344" y="182" width="246" height="96" rx="10" fill="#fffdf8" stroke="#1b6ca8" stroke-width="2.5"/>
+  <rect x="344" y="182" width="24" height="96" rx="4" fill="#1b6ca8"/>
+  <text x="382" y="218" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">은퇴자 기술 인력 (목공·전기)</text>
+  <text x="382" y="246" fill="#475569" font-family="sans-serif" font-size="12">자원 패 · 인력 · 안전</text>
+  <rect x="614" y="182" width="266" height="96" rx="10" fill="#fffdf8" stroke="#1e7f5c" stroke-width="2.5"/>
+  <rect x="614" y="182" width="24" height="96" rx="4" fill="#1e7f5c"/>
+  <text x="652" y="218" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">태양광 스토리 벽등 시범 설치</text>
+  <text x="652" y="246" fill="#475569" font-family="sans-serif" font-size="12">액션 패 · 15% 솔루션</text>
+  <rect x="48" y="294" width="864" height="12" rx="4" fill="#865127"/>
+  <!-- Blindspot Shelf -->
+  <rect x="48" y="334" width="864" height="145" rx="16" fill="#2a1216" stroke="#ef4444" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="78" y="376" fill="#fca5a5" font-family="sans-serif" font-size="18" font-weight="700">사각지대 감지 — "어르신·아동" 선반 (0권)</text>
+  <rect x="78" y="396" width="540" height="54" rx="10" fill="#1e1015" stroke="#ef4444" stroke-opacity=".4"/>
+  <text x="98" y="429" fill="#fecaca" font-family="sans-serif" font-size="14">회의록 텍스트 · 에이전트 JSON 일괄 주입 또는 AI 관점 조커로 즉시 보완</text>
+  <rect x="646" y="396" width="234" height="54" rx="12" fill="#f59e0b"/>
+  <text x="690" y="429" fill="#1c1304" font-family="sans-serif" font-size="15" font-weight="800">+ 사각지대 카드 채우기</text>
+  <rect x="48" y="508" width="864" height="44" rx="10" fill="#14192d" stroke="#6366f1" stroke-opacity=".4"/>
+  <text x="74" y="536" fill="#c7d2fe" font-family="sans-serif" font-size="14">ERP 소프트 게이트: 모든 이해관계자 관점이 채워졌는지 자동 점검</text>
+</svg>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>플레이 가이드 | Facilitation Gallery</title>
+  <meta name="description" content="Facilitation Gallery에서 ERP 5단계 표준 절차와 5종 멀티 렌즈, 대화형 AI 코파일럿을 활용해 공동체·조직 문제의 실행 합의안을 도출하는 방법을 안내합니다." />
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="stylesheet" href="../assets/navigation.css" />
+  <style>
+    :root { color-scheme: dark; --bg:#05060f; --panel:#0d1020; --line:#ffffff21; --text:#f1f5f9; --muted:#bac7d9; --gold:#fde68a; --cyan:#7dd3fc; --emerald:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--text); background:radial-gradient(ellipse at top,#0f2920 0%,var(--bg) 56%); font:16px/1.65 'Pretendard',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; word-break:keep-all; overflow-wrap:break-word; }
+    main, footer { max-width:940px; margin:auto; padding-inline:clamp(18px,4vw,32px); }
+    a { color:var(--cyan); text-underline-offset:.24em; }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--cyan); outline-offset:5px; }
+    .hero { padding:48px 0 22px; }
+    h1,h2,h3,p,figure { margin:0; }
+    h1 { font-size:clamp(30px,5.5vw,50px); letter-spacing:-.04em; line-height:1.18; color:var(--gold); }
+    h2 { font-size:clamp(21px,4vw,29px); letter-spacing:-.025em; }
+    h3 { font-size:16px; line-height:1.4; }
+    .intro { font-size:16px; color:var(--muted); margin-top:10px; }
+    section { padding:22px 0; }
+    .sequence { list-style:none; padding:0; margin:15px 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,2vw,16px); }
+    .frame { overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+    .frame img { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; background:#0a1226; }
+    .frame figcaption { display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; padding:clamp(10px,1.5vw,14px); }
+    .frame strong { font-size:clamp(13px,1.8vw,15px); line-height:1.35; }
+    .step-number { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; font-weight:800; font-size:12px; color:#08101c; background:var(--gold); flex-shrink:0; }
+    .frame:nth-child(2) .step-number { background:var(--cyan); }
+    .frame:nth-child(3) .step-number { background:var(--emerald); }
+    .legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:14px; }
+    .legend-box { padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+    .legend-box h3 { color:var(--gold); margin-bottom:8px; font-size:15px; }
+    .legend-list { list-style:none; padding:0; margin:0; display:grid; gap:6px; font-size:14px; color:var(--muted); }
+    .legend-list strong { color:var(--text); }
+    .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+    .card { overflow:hidden; border-radius:14px; border:1px solid var(--line); background:var(--panel); }
+    .card img { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; background:#0B1120; }
+    .card figcaption { padding:12px 15px 15px; }
+    .card h3 { color:var(--cyan); }
+    .card p { margin-top:5px; color:var(--muted); font-size:14px; }
+    .video { padding:22px; border:1px solid var(--line); border-radius:18px; background:var(--panel); }
+    .video button { margin:12px 0 8px; padding:10px 16px; border:1px solid var(--line); color:var(--text); background:#25273d; border-radius:8px; font:inherit; cursor:pointer; }
+    .player iframe { display:block; width:min(100%,560px); aspect-ratio:16/9; border:0; border-radius:12px; margin-top:14px; }
+    footer { padding-top:14px; padding-bottom:36px; color:var(--muted); }
+    footer p { border-top:1px solid var(--line); padding-top:18px; font-size:14px; }
+    @media(max-width:680px) {
+      .hero { padding-top:27px; }
+      .sequence { grid-template-columns:1fr; }
+      .cards { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="fg-header">
+    <div class="fg-header__inner">
+      <a class="fg-header__studio" href="../../"><span aria-hidden="true">←</span> TANGLE STUDIO</a>
+      <nav class="fg-nav" aria-label="Facilitation Gallery 메뉴">
+        <a href="../">서비스 소개</a>
+        <a href="../play/" aria-current="page">플레이 가이드</a>
+        <a href="../support/">고객지원</a>
+        <a href="../privacy/">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="guide">
+      <h1 id="guide">같은 문제 카드,<br />5가지 사고의 틀로 풀다</h1>
+      <p class="intro">발산부터 원인 분리, 해결 족보 조합, 15% 실행 합의 보고서까지 단계별로 완주하세요.</p>
+    </section>
+
+    <section aria-labelledby="core-loop">
+      <h2 id="core-loop">3단계 퍼실리테이션 루프</h2>
+      <ol class="sequence">
+        <li class="frame">
+          <figure>
+            <img src="./media/step1-diverge.svg" width="960" height="600" alt="이해관계자 책장과 회의록 일괄 주입으로 문제·자원 카드를 발산하는 화면" />
+            <figcaption><span class="step-number" aria-hidden="true">1</span><strong>사각지대 발산 · 일괄 주입</strong></figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <img src="./media/step2-tree.svg" width="960" height="600" alt="문제 나무와 별자리 네트워크로 현상과 근본 원인을 분리·연결하는 화면" />
+            <figcaption><span class="step-number" aria-hidden="true">2</span><strong>문제 나무 · 별자리 구조화</strong></figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <img src="./media/step3-jokbo.svg" width="960" height="600" alt="화투판 테이블에서 3장 해결 족보를 조합하고 15% 실행 보고서를 생성하는 화면" />
+            <figcaption><span class="step-number" aria-hidden="true">3</span><strong>해결 족보 · 15% 합의 보고서</strong></figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <div class="legend" aria-label="패 유형과 5종 갤러리 렌즈">
+        <div class="legend-box">
+          <h3>5가지 패 유형 (Deck)</h3>
+          <ul class="legend-list">
+            <li><strong>문제 패</strong> — 도시·조직이 겪고 있는 드러난 아픔과 현상</li>
+            <li><strong>원인 패</strong> — 문제를 반복시키는 구조적·숨은 근본 원인</li>
+            <li><strong>자원 패</strong> — 이미 보유한 공간, 인력, 문화, 로컬 스토리</li>
+            <li><strong>액션 패</strong> — 바로 실험해 볼 수 있는 구체적 해결 시도</li>
+            <li><strong>조커 패</strong> — TRIZ 역발상·예산 0원 등 생각의 틀을 깨는 관점</li>
+          </ul>
+        </div>
+        <div class="legend-box">
+          <h3>ERP 5단계 표준 프로세스</h3>
+          <ul class="legend-list">
+            <li><strong>01 발산</strong> — 책장 사각지대 점검 &amp; 회의록·JSON 일괄 주입</li>
+            <li><strong>02 구조화</strong> — 문제 나무(5 Whys) 및 별자리 병목 연결</li>
+            <li><strong>03 돌파 조합</strong> — 카드판에서 [문제+자원+액션] 족보 완성</li>
+            <li><strong>04 우선순위</strong> — 임팩트 사분면에서 15% Quick Win 선별</li>
+            <li><strong>05 실행 합의</strong> — Markdown 결과 보고서 즉시 발행</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Set data-youtube-id to the verified trailer ID once uploaded. -->
+    <section class="video" id="trailer" data-youtube-id="" aria-labelledby="trailer-title" hidden>
+      <h2 id="trailer-title">소개 및 시연 영상</h2>
+      <button type="button">영상 재생</button>
+      <p><a id="youtube-watch">YouTube에서 보기</a></p>
+      <div class="player"></div>
+    </section>
+
+    <section aria-labelledby="lenses">
+      <h2 id="lenses">핵심 렌즈 &amp; AI 코파일럿</h2>
+      <div class="cards">
+        <figure class="card">
+          <img src="./media/mode-table.svg" alt="에메랄드 펠트 카드판에서 KJ 짝 맞추기와 3장 해결 족보를 조합하는 화면" width="960" height="600" loading="lazy" />
+          <figcaption>
+            <h3>화투판 테이블 (KJ · 족보 조합)</h3>
+            <p>접이식 족보 조합판과 KJ 묶기 모드로 흩어진 카드를 묶고, 문제·자원·액션 3장으로 실행 족보를 만듭니다.</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="./media/mode-tree.svg" alt="지표면 경계선을 기준으로 지상과 지하를 나누고 해결 나무로 전환하는 화면" width="960" height="600" loading="lazy" />
+          <figcaption>
+            <h3>문제 나무 ↔ 해결 나무</h3>
+            <p>지상(현상·줄기)과 지하(근본 원인)를 나누고 <code>+ 왜?</code>로 뿌리를 내린 뒤, 해결 나무로 전환해 처방 구조를 점검합니다.</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="./media/mode-constellation.svg" alt="밤하늘 성도 별자리 네트워크와 이해관계자 책장 사각지대 점검 화면" width="960" height="600" loading="lazy" />
+          <figcaption>
+            <h3>별자리 네트워크 &amp; 이해관계자 책장</h3>
+            <p>카드 간 숨은 인과·시너지를 별자리 선으로 잇고, 원목 책장의 빈 선반으로 소외된 이해관계자를 즉시 찾아냅니다.</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="./media/mode-ai-copilot.svg" alt="대화형 AI 보드 제어와 회의록 텍스트 및 JSON 일괄 주입 화면" width="960" height="600" loading="lazy" />
+          <figcaption>
+            <h3>대화형 AI 가이드 &amp; 일괄 주입</h3>
+            <p>자연어 명령으로 보드를 직접 조작하고 1클릭 되돌리기(Undo)를 지원하며, 회의록 텍스트와 에이전트 JSON을 일괄 투입합니다.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../">Facilitation Gallery 소개</a> · <a href="../support/">고객지원</a> · <a href="../privacy/">개인정보처리방침</a></p>
+  </footer>
+  <script>
+    const trailer = document.querySelector('#trailer');
+    const videoId = trailer.dataset.youtubeId;
+    if (/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+      trailer.hidden = false;
+      trailer.querySelector('#youtube-watch').href = 'https://www.youtube.com/watch?v=' + videoId;
+      const play = trailer.querySelector('button');
+      play.addEventListener('click', () => {
+        const player = document.createElement('iframe');
+        player.title = 'Facilitation Gallery 소개 영상';
+        player.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1';
+        player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        player.allowFullscreen = true;
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        trailer.querySelector('.player').append(player);
+        play.hidden = true;
+        player.focus();
+      }, {once:true});
+    }
+  </script>
+</body>
+</html>

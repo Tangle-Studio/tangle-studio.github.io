@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" rx="20" fill="#0a3325"/>
+  <rect x="44" y="44" width="872" height="72" rx="14" fill="#051c14" stroke="#fbbf24" stroke-opacity=".45"/>
+  <text x="72" y="88" fill="#fde68a" font-family="sans-serif" font-size="20" font-weight="800">에메랄드 펠트 카드판 · KJ 짝 맞추기 &amp; 족보 조합</text>
+  <rect x="44" y="146" width="272" height="190" rx="14" fill="#fffdf8" stroke="#d93829" stroke-width="3"/>
+  <text x="66" y="186" fill="#d93829" font-family="sans-serif" font-size="13" font-weight="800">문제 패</text>
+  <text x="66" y="224" fill="#0f172a" font-family="sans-serif" font-size="17" font-weight="800">노후 골목 야간 불안</text>
+  <text x="66" y="256" fill="#475569" font-family="sans-serif" font-size="13">가로등 어둡고 빈집 증가</text>
+  <rect x="66" y="286" width="90" height="30" rx="8" fill="#0f172a"/>
+  <text x="86" y="306" fill="#fff" font-family="sans-serif" font-size="12" font-weight="700">+ 족보</text>
+  <rect x="344" y="146" width="272" height="190" rx="14" fill="#fffdf8" stroke="#1b6ca8" stroke-width="3"/>
+  <text x="366" y="186" fill="#1b6ca8" font-family="sans-serif" font-size="13" font-weight="800">자원 패</text>
+  <text x="366" y="224" fill="#0f172a" font-family="sans-serif" font-size="17" font-weight="800">유휴 공영주차장 옥상</text>
+  <text x="366" y="256" fill="#475569" font-family="sans-serif" font-size="13">주말·저녁 비어 있는 공공공간</text>
+  <rect x="366" y="286" width="90" height="30" rx="8" fill="#f59e0b"/>
+  <text x="384" y="306" fill="#1c1304" font-family="sans-serif" font-size="12" font-weight="800">슬롯 담김</text>
+  <rect x="644" y="146" width="272" height="190" rx="14" fill="#fffdf8" stroke="#1e7f5c" stroke-width="3"/>
+  <text x="666" y="186" fill="#1e7f5c" font-family="sans-serif" font-size="13" font-weight="800">액션 패</text>
+  <text x="666" y="224" fill="#0f172a" font-family="sans-serif" font-size="17" font-weight="800">시간제 공유 주차장</text>
+  <text x="666" y="256" fill="#475569" font-family="sans-serif" font-size="13">낮 방문객·저녁 주민 회전</text>
+  <rect x="666" y="286" width="90" height="30" rx="8" fill="#0f172a"/>
+  <text x="686" y="306" fill="#fff" font-family="sans-serif" font-size="12" font-weight="700">+ 족보</text>
+  <rect x="44" y="372" width="872" height="184" rx="16" fill="#062017" stroke="#fbbf24" stroke-opacity=".35"/>
+  <text x="72" y="416" fill="#fde68a" font-family="sans-serif" font-size="17" font-weight="700">접이식 족보 조합판 — 필요할 때만 펼쳐 바닥 패 시야 확보</text>
+  <text x="72" y="454" fill="#a7cbbd" font-family="sans-serif" font-size="14">· KJ 짝 맞추기 모드로 유사한 패를 컬러 리본 이슈 묶음으로 자동 그룹화</text>
+  <text x="72" y="488" fill="#a7cbbd" font-family="sans-serif" font-size="14">· 공감 투표(Dot Voting) 칩을 얹어 팀 우선순위를 직관적으로 수렴</text>
+</svg>

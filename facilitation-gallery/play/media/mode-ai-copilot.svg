@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" rx="20" fill="#0d1124"/>
+  <rect x="44" y="42" width="872" height="232" rx="18" fill="#151b38" stroke="#818cf8" stroke-opacity=".5"/>
+  <text x="72" y="84" fill="#c7d2fe" font-family="sans-serif" font-size="19" font-weight="800">대화형 AI 보드 제어 (Co-Pilot + 1클릭 Undo)</text>
+  <rect x="72" y="106" width="668" height="54" rx="12" fill="#090d1f" stroke="#6366f1"/>
+  <text x="96" y="139" fill="#e2e8f0" font-family="sans-serif" font-size="15">"주차 아래에 원인 2개 추가하고 문제 나무로 전환해줘"</text>
+  <rect x="756" y="106" width="132" height="54" rx="12" fill="#6366f1"/>
+  <text x="794" y="139" fill="#fff" font-family="sans-serif" font-size="15" font-weight="800">실행</text>
+  <rect x="72" y="178" width="668" height="64" rx="12" fill="#0e2a24" stroke="#10b981"/>
+  <text x="96" y="216" fill="#a7f3d0" font-family="sans-serif" font-size="14">근본 원인 뿌리 카드 2장을 생성해 연결하고 문제 나무 뷰로 전환했습니다.</text>
+  <rect x="756" y="178" width="132" height="64" rx="12" fill="#2e2110" stroke="#f59e0b"/>
+  <text x="786" y="216" fill="#fde68a" font-family="sans-serif" font-size="14" font-weight="800">되돌리기</text>
+  <!-- Bulk Ingest -->
+  <rect x="44" y="304" width="872" height="252" rx="18" fill="#11172a" stroke="#38bdf8" stroke-opacity=".45"/>
+  <text x="72" y="346" fill="#7dd3fc" font-family="sans-serif" font-size="19" font-weight="800">회의록 텍스트 · 에이전트 JSON 일괄 주입</text>
+  <rect x="72" y="370" width="388" height="154" rx="12" fill="#0a0f1f" stroke="#334155"/>
+  <text x="94" y="406" fill="#fde68a" font-family="sans-serif" font-size="14" font-weight="700">회의록 · 민원 붙여넣기</text>
+  <text x="94" y="438" fill="#94a3b8" font-family="sans-serif" font-size="13">- 어르신 보도블록 턱이 높아 보행 불편</text>
+  <text x="94" y="466" fill="#94a3b8" font-family="sans-serif" font-size="13">- 빈집 소유주 연락처 행정 미공유 원인</text>
+  <text x="94" y="494" fill="#94a3b8" font-family="sans-serif" font-size="13">- 학교 운동장 주말 커뮤니티 활용 제안</text>
+  <rect x="498" y="370" width="390" height="154" rx="12" fill="#0a0f1f" stroke="#334155"/>
+  <text x="520" y="406" fill="#34d399" font-family="sans-serif" font-size="14" font-weight="700">외부 AI 에이전트 JSON Push (MCP 호환)</text>
+  <text x="520" y="438" fill="#94a3b8" font-family="monospace" font-size="12">[ { "type": "problem", "title": "...",</text>
+  <text x="520" y="464" fill="#94a3b8" font-family="monospace" font-size="12">    "stakeholder": "어르신·아동",</text>
+  <text x="520" y="490" fill="#94a3b8" font-family="monospace" font-size="12">    "treeLevel": "root", "impact": 5 } ]</text>
+</svg>
