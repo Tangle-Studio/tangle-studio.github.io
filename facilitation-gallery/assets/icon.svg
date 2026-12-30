@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <!-- Deep Emerald to Midnight Radial Background -->
+    <radialGradient id="bg" cx="35%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#145840"/>
+      <stop offset="52%" stop-color="#0a2e23"/>
+      <stop offset="100%" stop-color="#060c1f"/>
+    </radialGradient>
+    <!-- Metallic Gold Gradient -->
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <!-- Crimson Lacquer Card -->
+    <linearGradient id="crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <!-- Sapphire Azure Card -->
+    <linearGradient id="sapphire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <!-- Ivory Pearl Center Card -->
+    <linearGradient id="ivory" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#fdf8ee"/>
+      <stop offset="100%" stop-color="#f3e5c8"/>
+    </linearGradient>
+    <!-- Emerald Accent -->
+    <linearGradient id="emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <!-- Soft Card Shadow -->
+    <filter id="cardShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#020617" flood-opacity="0.58"/>
+    </filter>
+    <!-- Subtle Glow -->
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base Rounded Tile -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- Subtle Geometric Lattice & Filigree Rings -->
+  <circle cx="256" cy="256" r="218" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.28"/>
+  <circle cx="256" cy="256" r="196" stroke="#fde68a" stroke-width="1" stroke-dasharray="4 8" stroke-opacity="0.24"/>
+
+  <!-- Subtle Constellation Threads Behind Cards -->
+  <g stroke="#fde68a" stroke-opacity="0.34" stroke-width="1.6" stroke-dasharray="5 5">
+    <line x1="92" y1="120" x2="162" y2="152"/>
+    <line x1="420" y1="126" x2="350" y2="154"/>
+    <line x1="108" y1="396" x2="180" y2="364"/>
+    <line x1="408" y1="392" x2="334" y2="362"/>
+  </g>
+  <g fill="#fde68a" filter="url(#glow)">
+    <circle cx="92" cy="120" r="4"/>
+    <circle cx="420" cy="126" r="4.5"/>
+    <circle cx="108" cy="396" r="3.5"/>
+    <circle cx="408" cy="392" r="4"/>
+  </g>
+
+  <!-- Left Card: Crimson Problem Card -->
+  <g transform="translate(178 270) rotate(-17)" filter="url(#cardShadow)">
+    <rect x="-76" y="-116" width="152" height="232" rx="22" fill="url(#crimson)"/>
+    <rect x="-76" y="-116" width="152" height="232" rx="22" stroke="#fef3c7" stroke-opacity="0.55" stroke-width="3.5"/>
+    <rect x="-64" y="-104" width="128" height="208" rx="14" stroke="#fecaca" stroke-opacity="0.35" stroke-width="1.5"/>
+    <!-- Diamond Emblem -->
+    <path d="M0 -56 L30 -26 L0 4 L-30 -26 Z" fill="#fef3c7" fill-opacity="0.9"/>
+    <circle cx="0" cy="-26" r="7" fill="#b91c1c"/>
+    <line x1="-32" y1="42" x2="32" y2="42" stroke="#fecaca" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="-22" y1="64" x2="22" y2="64" stroke="#fecaca" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- Right Card: Sapphire Resource Card -->
+  <g transform="translate(334 270) rotate(17)" filter="url(#cardShadow)">
+    <rect x="-76" y="-116" width="152" height="232" rx="22" fill="url(#sapphire)"/>
+    <rect x="-76" y="-116" width="152" height="232" rx="22" stroke="#bae6fd" stroke-opacity="0.65" stroke-width="3.5"/>
+    <rect x="-64" y="-104" width="128" height="208" rx="14" stroke="#e0f2fe" stroke-opacity="0.35" stroke-width="1.5"/>
+    <!-- Hexagon Constellation Emblem -->
+    <polygon points="0,-58 28,-42 28,-10 0,6 -28,-10 -28,-42" fill="#e0f2fe" fill-opacity="0.9"/>
+    <circle cx="0" cy="-26" r="8" fill="#1d4ed8"/>
+    <line x1="-32" y1="42" x2="32" y2="42" stroke="#bae6fd" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="-22" y1="64" x2="22" y2="64" stroke="#bae6fd" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- Center Front Card: Ivory + Gold Compass Star & Emerald Leaf -->
+  <g transform="translate(256 254)" filter="url(#cardShadow)">
+    <rect x="-86" y="-130" width="172" height="260" rx="24" fill="url(#ivory)"/>
+    <rect x="-86" y="-130" width="172" height="260" rx="24" stroke="url(#gold)" stroke-width="6"/>
+    <rect x="-72" y="-116" width="144" height="232" rx="15" stroke="#d97706" stroke-opacity="0.3" stroke-width="1.8"/>
+
+    <!-- Top Corner Dots -->
+    <circle cx="-54" cy="-96" r="5" fill="#d93829"/>
+    <circle cx="54" cy="96" r="5" fill="#1e7f5c"/>
+
+    <!-- Golden Compass Star Motif -->
+    <circle cx="0" cy="-28" r="46" fill="#fef3c7" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M0 -68 L11 -39 L40 -28 L11 -17 L0 12 L-11 -17 L-40 -28 L-11 -39 Z" fill="url(#gold)"/>
+    <circle cx="0" cy="-28" r="10" fill="#fffdf8" stroke="#b45309" stroke-width="2.5"/>
+
+    <!-- Emerald Botanical Sprout / Action Bar -->
+    <path d="M-36 52 C-16 34, 16 34, 36 52 C16 70, -16 70, -36 52 Z" fill="url(#emerald)"/>
+    <line x1="-22" y1="52" x2="22" y2="52" stroke="#ecfdf5" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-30" y1="84" x2="30" y2="84" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
