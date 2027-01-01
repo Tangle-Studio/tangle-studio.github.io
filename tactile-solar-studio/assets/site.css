@@ -99,3 +99,11 @@ h1{margin:17px 0;font-size:clamp(42px,12vw,64px)}
 }
 @media(max-width:540px){nav a:first-child{display:none}.hero{padding-top:35px}.eyebrow{font-size:10px}.brand{font-size:15px}footer{font-size:12px;gap:10px}.doc h1{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.read{display:inline-block;padding:12px 0;color:#086348;font-weight:700}
+@media(max-width:540px){
+ header{flex-wrap:wrap;row-gap:10px}
+ header nav{width:100%;justify-content:space-between}
+ header nav a:first-child{display:inline}
+ header nav a{padding:5px 0}
+ header{padding-bottom:8px}
+}
